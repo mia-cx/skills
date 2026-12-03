@@ -22,8 +22,7 @@ when the user asks to file the PR; do not add an approval round-trip.
 - Find the issue this branch completes: the one the user named, the branch
   name, or the commit messages. Every PR links an issue, because milestones and
   projects track issues, and a PR without one is untracked work. When none
-  exists, create it first with `gh issue create`, one or two sentences on the
-  problem, and add it to the milestone or project the sibling issues use.
+  exists, file it first with [file-issue](../file-issue/SKILL.md).
 - Read relevant `AGENTS.md`, `CONTRIBUTING.md`, and pull-request templates before
   composing the PR. Repository conventions win where they are more specific.
 
