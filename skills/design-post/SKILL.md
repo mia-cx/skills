@@ -22,22 +22,37 @@ gh issue view <n> --comments
 gh pr view <n> --comments
 ```
 
-Done when each claim you plan to make has a source: a file and line, a commit, an issue or PR, or a decision in DIRECTION. A claim without one becomes a question for Mia.
+Done when each claim you plan to make has a source: a file and line, a commit, an issue or PR, or a decision in DIRECTION. A claim without one becomes a question for the interview.
 
-## 2. Ask Mia for the story
+## 2. Pitch the angle
 
-The repo holds the decisions, not the moment that started them. Ask Mia one question: what made her build this, and what was wrong with what already existed? Her answer is usually a few drivers. They are the post's spine: one section each, in her order, and the first sentence names them. When DIRECTION or a research note already records the moment, ask her to confirm it in stead.
-
-## 3. Pick one reader, one action, one takeaway
+Pitch, and let Mia land it before you go on:
 
 - **Reader**: one kind of person and where they will find the post, e.g. "a developer who stores data about real people, from Lobsters".
 - **Action**: what they do after reading, e.g. "check what their own userscript re-renders on every fetch". The post earns it; it never asks for it.
 - **Takeaway**: the one sentence they remember.
 - **Titles**: a primary and an alternative, each a claim, not a topic.
+- **Features**: 2–4 that serve the takeaway. A feature that doesn't serve it waits for its own post.
 
-Pick 2–4 main features that serve the takeaway. A feature that doesn't serve it waits for its own post.
+Done when Mia accepts the angle or gives her own. Her title, framing and drivers replace yours verbatim.
+
+## 3. Interview Mia
+
+The repo holds the decisions; Mia holds the reasons and the moments behind them. Interview her in numbered rounds, every independent question in one round, then wait for her answers before the next.
+
+Ground every question in a source from step 1 and cite it, so she answers from memory, not from scratch: "PR #684 docked the windows and #718 floated them again a week later. What changed your mind?" Say what the repo suggests and ask her to confirm or correct it. Ask about:
+
+- the moment she started building, and what was wrong with what already existed;
+- for each feature, the obvious version and why she didn't build it, especially where a closed PR, a reversed decision or a long review thread shows she weighed one;
+- anything the repo leaves contradictory or unexplained.
+
+Each answer reshapes the next round. Her answers are the post's spine and its best lines: keep her phrasing verbatim and her order of drivers. Finding facts stays your job: never ask her what a file, commit or thread can tell you.
+
+Done when every feature has its rule, its rejected obvious version and its reason in Mia's words or a source she confirmed, and she agrees nothing is left to ask.
 
 ## 4. Draft
+
+Write from the interview answers and the step 1 sources together: her answers give each section its reason, the sources give its proof. When you delegate the draft, the brief carries the angle, every interview answer verbatim, and the claim-to-source list.
 
 Write the draft to `vaults/work/<Project>/<Title>.md` in a `mia-cx/mia-cx` checkout, and leave it uncommitted: the repo is public, so a commit publishes the text even with `draft: true`. Start the file like this:
 
