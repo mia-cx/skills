@@ -216,6 +216,8 @@ Follow `~/.agents/skills/gh-comment/SKILL.md` for anything you publish to GitHub
 
 Follow `~/.agents/skills/pr-file/SKILL.md` when filing PRs. Its conventions (conventional titles, problem-first descriptions, model/harness blurb, no drafts, rebase first) apply in every harness.
 
+Once you file a PR, babysit it (`~/.agents/skills/babysit/SKILL.md`) and merge it when it is green, without asking. Release and deploy PRs are the exception: they ship to production, so they wait for me.
+
 ## Memory
 
 Your memory is OptMem:
