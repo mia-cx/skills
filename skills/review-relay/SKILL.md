@@ -60,10 +60,10 @@ Every leg runs at high reasoning effort on its provider's model below. The relay
 | Leg | Driver | `model` | `options` |
 | --- | --- | --- | --- |
 | claude | `claudeAgent` | `claude-opus-5-5` | `{ "effort": "high" }` |
-| codex | `codex` | `gpt-6.1-sol` | `{ "reasoningEffort": "high" }` |
+| codex | `codex` | `gpt-6.2-sol` | `{ "reasoningEffort": "high" }` |
 | cursor | `cursor` | `default` (Auto) | none |
 
-gpt-6.1-sol reviews better than gpt-6-astra in most cases and costs far less; use Astra only when the user asks for it. Fable-5.1 drains usage limits about twice as fast, so it runs only on explicit request. No GPT model scores above 4 on taste in the model table in `~/.agents/AGENTS.md`, so on a UI-heavy diff the claude leg carries taste coverage; say so in the report rather than swapping the codex leg to a Claude model. When a release renames a model, take its successor.
+This table names the oldest acceptable release, not the one to run. Before the first leg, search `orchestrator_capabilities` for each model family and launch the newest release the provider offers: a table that says `gpt-6.2-sol` runs `gpt-6.3-sol` once that exists. Sol reviews better than Astra in most cases and costs far less; use Astra only when the user asks for it. Fable-5.1 drains usage limits about twice as fast, so it runs only on explicit request. No GPT model scores above 4 on taste in the model table in `~/.agents/AGENTS.md`, so on a UI-heavy diff the claude leg carries taste coverage; say so in the report rather than swapping the codex leg to a Claude model.
 
 ## Budget
 
@@ -146,7 +146,7 @@ Paste the findings; never pass the ledger's path. You append to the ledger while
   "role": "review",
   "mode": "async",
   "clientRequestId": "relay-<pr>-leg-3",
-  "target": { "providerInstanceId": "<codex instance>", "model": "gpt-6.1-sol", "options": { "reasoningEffort": "high" } }
+  "target": { "providerInstanceId": "<codex instance>", "model": "gpt-6.2-sol", "options": { "reasoningEffort": "high" } }
 }
 ```
 
