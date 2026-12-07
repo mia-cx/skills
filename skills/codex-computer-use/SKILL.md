@@ -30,7 +30,7 @@ Capability depends on where this runs — check before dispatching:
   "title": "Codex verify: <flow>",
   "role": "test",
   "mode": "async",
-  "target": { "providerInstanceId": "codex", "model": "gpt-6.1-sol", "options": { "reasoningEffort": "medium" } }
+  "target": { "providerInstanceId": "codex", "model": "gpt-6.2-sol", "options": { "reasoningEffort": "medium" } }
 }
 ```
 

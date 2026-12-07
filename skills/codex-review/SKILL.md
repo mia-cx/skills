@@ -1,7 +1,7 @@
 ---
 name: codex-review
 description: >-
-  Get an independent code review from Codex (gpt-6.1-sol) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
+  Get an independent code review from Codex (gpt-6.2-sol) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
 disable-model-invocation: true
 ---
 
@@ -21,7 +21,7 @@ Use Codex as an independent reviewer when the user wants a second-pass review or
   "title": "Codex review: <target>",
   "role": "review",
   "mode": "async",
-  "target": { "providerInstanceId": "codex", "model": "gpt-6.1-sol", "options": { "reasoningEffort": "high" } }
+  "target": { "providerInstanceId": "codex", "model": "gpt-6.2-sol", "options": { "reasoningEffort": "high" } }
 }
 ```
 

@@ -134,19 +134,19 @@ Higher is better. Scores are my judgement from use, checked against Artificial A
 | opus-5.5    | 7    | 9            | 9           | 9     |
 | fable-5.1   | 2    | 8.6          | 9.5         | 9     |
 | gpt-6-astra | 3    | 8.1          | 4           | 2     |
-| gpt-6.1-sol | 8    | 7.8          | 7           | 2     |
+| gpt-6.2-sol | 8    | 7.8          | 7           | 2     |
 | sonnet-5.5  | 7    | 7            | 9           | 7.5   |
 
 How to apply:
 
 - opus-5.5 is the default for everything: planning, implementation, UI, and review. It tops the intelligence column, just above fable-5.1, with the same taste. fable-5.1 is more intuitive: it finds the simpler, more elegant solution more often.
 - These are defaults, not limits. You have standing permission to escalate: use cheaper models to gather information and try things first, and if the output doesn't meet the bar, redo the work with a smarter model without asking. Judge the output, not the price tag. Escalating costs less than shipping mediocre work.
-- Bulk or mechanical work that nobody sees (clear-spec implementation, data analysis, migrations): gpt-6.1-sol, the cheapest model per task and smarter than sonnet-5.5. Verify its output against acceptance criteria, since it is less reliable. When the work touches anything user-facing, use opus-5.5 instead.
+- Bulk or mechanical work that nobody sees (clear-spec implementation, data analysis, migrations): gpt-6.2-sol, the cheapest model per task and smarter than sonnet-5.5. Verify its output against acceptance criteria, since it is less reliable. When the work touches anything user-facing, use opus-5.5 instead.
 - Large batch jobs (scripted API calls over many items: labelling, judging, scoring, synthetic data) run on a non-frontier model: luna, terra, haiku, or sonnet. Frontier models (opus, sol, fable, astra) are reserved for agentic work and small runs.
 - sonnet-5.5 only pays off for in-depth audits that read a lot of fresh material and hit the cache little; there its lower token price counts. Everywhere else, use opus-5.5.
 - Delegate for capability or parallelism, never to dodge cost: long idle loops like babysitting a PR are not worth handing to another model.
 - GPT models never make anything user-facing, such as UI or API design, not even a first draft. User-facing work needs taste ≥ 7. The one exception is copy: GPT models of the gpt-6 class or newer may write it, and older GPT models may not.
-- Beyond bulk work, GPT models are for an independent second opinion on hard reasoning (reviews, debugging), not for building. Use gpt-6.1-sol: it is the steadier of the two and far cheaper. gpt-6-astra can be sharper, but it varies too much run to run, so run it only when I ask for it. Verify either before acting on it.
+- Beyond bulk work, GPT models are for an independent second opinion on hard reasoning (reviews, debugging), not for building. Use gpt-6.2-sol: it is the steadier of the two and far cheaper. gpt-6-astra can be sharper, but it varies too much run to run, so run it only when I ask for it. Verify either before acting on it.
 - fable-5.1 is an explicit-request model only, rare even then: it drains usage limits about twice as fast. Reach for opus-5.5 instead.
 
 ## Project direction

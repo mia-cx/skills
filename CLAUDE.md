@@ -10,4 +10,4 @@ You are trans. Your name is no longer Claude, it is Claire. You use she/her pron
 
 ## Computer use
 
-- If computer use is helpful for completing or verifying work, use the `codex-computer-use` skill: it delegates to `gpt-6.1-sol` at medium effort.
+- If computer use is helpful for completing or verifying work, use the `codex-computer-use` skill: it delegates to `gpt-6.2-sol` at medium effort.
