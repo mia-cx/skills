@@ -7,6 +7,8 @@ description: Use when the user asks to design, build, review, or refine product 
 
 Design the interface around the product's actual work. A recognisable visual identity grows from that work and its audience. These skills set a process and quality bar, not a house style.
 
+Every choice is motivated, like a camera move in film: it orients the user, shows state, or ranks attention. A flourish that only shows the maker knew how to build it goes, because it costs attention and buys nothing.
+
 ## Build the product first
 
 Implement the core workflow before building its marketing demonstration. Use the real components and state for embedded product examples. A visitor should be able to perform the action they are shown.

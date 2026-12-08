@@ -23,7 +23,7 @@ Run the checks in [ui-a11y](../ui-a11y/SKILL.md) on the rendered interface.
 
 ## Audit the content
 
-Audit the content as rendered. Remove redundant prose and headings per [ui-copy](../ui-copy/SKILL.md). Check that the composition belongs to this product's task. If replacing the product name leaves an equally plausible page, revisit the structure.
+Audit the content as rendered. Remove redundant prose and headings per [ui-copy](../ui-copy/SKILL.md), and every unmotivated flourish, status, and container per [ui-style](../ui-style/SKILL.md) and [ui-layout](../ui-layout/SKILL.md). Check that the composition belongs to this product's task. If replacing the product name leaves an equally plausible page, revisit the structure.
 
 When the user reports the UI "doesn't look professional" and the cause is not obvious, read [references/ui-ux-quick-reference.md](references/ui-ux-quick-reference.md) for web, or [references/ui-ux-pro-rules.md](references/ui-ux-pro-rules.md) for native and mobile app UI. For a compliance review against Vercel's Web Interface Guidelines, follow [references/web-design-guidelines.md](references/web-design-guidelines.md).
 

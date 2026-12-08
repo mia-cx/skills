@@ -25,7 +25,7 @@ There is no required container width, card treatment, header, or footer. Use the
 
 Navigation follows destinations and frequency of use. Choose its placement and form deliberately. Page requirements do not imply a logo-left header, central links, right-side CTA, hero stack, or repeated footer. Familiar controls can live within a distinctive composition.
 
-Keep related elements aligned. Use proximity, scale, weight, and space to express meaningful groups. Each heading establishes a group that helps someone read or act. Remove headings that merely decorate an already obvious region.
+Keep related elements aligned. Use proximity, scale, weight, and space to express meaningful groups. Content sits on one surface; a container appears only where elevation means something, such as a dialog or a draggable item, and containers never nest, because borders around every group flatten the hierarchy they were meant to show. Each heading establishes a group that helps someone read or act. Remove headings that merely decorate an already obvious region.
 
 Responsive changes follow where content stops fitting, rather than a preset device ladder. Keep complete content reachable when visual truncation is useful.
 
