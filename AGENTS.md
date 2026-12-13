@@ -45,6 +45,8 @@ Prefer built-in tools (`read`, `bash`, `edit`, `write`, `mcp`) over bash equival
 
 Run commands that exit on their own (tests, builds, typechecks, installs, benchmarks, `gh pr checks --watch`, `gh run watch`) in the foreground with the longest timeout the tool allows. In Codex, set `yield_time_ms` as high as it goes. One call should return the finished result, because every check on a running process re-reads the whole context. If a call yields before the command finishes, resume it with one long wait. Background only processes that never exit, like dev servers, and read their output when you need it.
 
+Run a command that may outlive the tool's longest timeout (an hours-long job, a watcher, a safety guard) fully detached from the tool, so no tool limit can kill it. On Linux: `systemd-run --user --unit <name> --collect <command>`; read it with `journalctl --user -u <name>` and stop it with `systemctl --user stop <name>`. On macOS: `nohup <command> > <log> 2>&1 &`, noting the PID. Check its log when you need its state; never wait on it from the tool.
+
 On Mia's Mac, `sudo` supports Touch ID. Run authorized administrator commands with
 interactive `sudo` in a PTY (`tty: true`), since `sudo -n` cannot request approval.
 The terminal may stay silent or show `Password:` without mentioning Touch ID.
