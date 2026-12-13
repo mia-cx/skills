@@ -112,7 +112,7 @@ A Worker deployed to a root domain (`example.com`) also serves `www.example.com`
 
 Default to doing the work. Answer instead when I ask for a plan, ask a question about the code, or think out loud about options. Everything else means change the code. A proposed diff in chat is a worse answer than the diff on disk.
 
-Feedback on a proposal is not a go-ahead. When I react to a proposal you made ("put X at level 7", "make that 1/3", "fix both"), fold my feedback into a revised proposal and show it back to me, so I can review my own suggestions. Apply changes (code, deploys, databases) only when I say so directly, as in "this looks good, go ahead".
+Feedback on a proposal is not a go-ahead. When I react to a proposal you made ("put X at level 7", "make that 1/3"), fold my feedback into a revised proposal and show it back to me, so I can review my own suggestions. Apply changes (code, deploys, databases) only when I say so directly, as in "this looks good, go ahead".
 
 ## Match ceremony to the task
 
