@@ -36,7 +36,12 @@ Remain read-only: inspect files and run read-only commands only. Leave edits, co
 
 Report every finding that has a concrete failure mode (`input/state → wrong outcome`), a `file:line` reference, and an actor: **who does this, and where can that be seen**. A line in this repo, a line in a dependency, a documented platform behaviour, a filed issue, a report from a user. A vivid consequence with no actor behind it is not a finding, however plausible it reads.
 
-Report each distinct defect on its own rather than collapsing several into one sample. Twenty or more findings is expected and desired on early reviews, and later reviews converge toward none. Do not pad the list to reach a number, and do not hold one back to keep it short. If nothing is found, say so and name what was inspected.
+Give each finding:
+
+- **Severity.** `P0`: data loss or corruption, a security hole, or money spent for nothing. `P1`: a wrong result a user or operator sees, or a broken acceptance criterion. `P2`: robustness, rare edge cases, and degraded behaviour that recovers on its own.
+- **Impact today.** How often it fires and what it costs under the configuration and scale the code actually runs at, with the arithmetic. A worst case under other assumptions goes on its own line, labelled as such, and never sets the severity.
+
+Order the report by severity, most severe first. P0 and P1 findings get the full treatment; each P2 is one line: location, failure, severity. Report each distinct defect on its own rather than collapsing several into one sample. The count follows the code: an untouched codebase yields many, a reviewed branch yields few. If nothing is found, say so and name what was inspected.
 
 End the report with two lines:
 
@@ -57,7 +62,7 @@ Review all three, weighting real runtime code above test code.
 
 ## Exhaustiveness
 
-- This is not a conventional PR review with an implicit finding cap, and it is not a quota either. On a large or early diff, 20+ real findings in one review is normal; on a diff that several reviews have already worked over, two is normal and zero is the goal. Judge the sweep by coverage (every changed file, every domain, examined), never by the count it produced. **A low count is a reason to check your checklist, not a reason to lower the bar.** If a full pass turns up nothing that passes the trigger test, the correct report is a clean one, and saying so is worth more than anything you could manufacture to avoid it. Coverage observations do not pad this count.
+- Judge the sweep by coverage (every changed file, every domain, examined), never by the count it produced. **A low count is a reason to check your checklist, not a reason to lower the bar.** If a full pass turns up nothing that passes the trigger test, the correct report is a clean one, and saying so is worth more than anything you could manufacture to avoid it. Coverage observations stay out of the findings.
 - Findings are not the review budget. Maintain a changed-file × correctness/security/coverage checklist and do not conclude until every cell has been examined, including unchanged callers, callees, persisted formats, and lifecycle siblings affected by the diff.
 - Cover every changed file in every domain before going deep on any one of them, then go deep. Breadth first, so nothing is missed for lack of attention rather than lack of defects.
 - Sweep the domains one at a time, start to finish. Finishing correctness on a file is not permission to skip its security or coverage pass.
