@@ -41,16 +41,28 @@ Give each finding:
 - **Severity.** `P0`: data loss or corruption, a security hole, or money spent for nothing. `P1`: a wrong result a user or operator sees, or a broken acceptance criterion. `P2`: robustness, rare edge cases, and degraded behaviour that recovers on its own.
 - **Impact today.** How often it fires and what it costs under the configuration and scale the code actually runs at, with the arithmetic. A worst case under other assumptions goes on its own line, labelled as such, and never sets the severity.
 
-Order the report by severity, most severe first. P0 and P1 findings get the full treatment; each P2 is one line: location, failure, severity. Report each distinct defect on its own rather than collapsing several into one sample. The count follows the code: an untouched codebase yields many, a reviewed branch yields few. If nothing is found, say so and name what was inspected.
+Open the report with a **review** in plain prose, a short paragraph or two: what state the code is in, what you'd want fixed before it ships and why, what holds up well, and the reasoning behind your score. Write it for the engineer who owns the code, as a colleague would. The findings follow it.
 
-End the report with two lines:
+Order the findings by severity, most severe first. P0 and P1 findings get the full treatment; each P2 is one line: location, failure, severity. Report each distinct defect on its own rather than collapsing several into one sample. The count follows the code: an untouched codebase yields many, a reviewed branch yields few. If nothing is found, say so and name what was inspected.
+
+End the report with three lines:
 
 ```
 VERDICT: APPROVE or CHANGES
 SCORE: <0-10>/10
+BECAUSE: <the findings that set the score, by number, or "no P0 or P1 findings">
 ```
 
-APPROVE means you found nothing real. The score is how ready this head is to merge.
+APPROVE means you found nothing real. The score measures how ready this head is to ship, on this scale:
+
+| Score | Meaning |
+| --- | --- |
+| 10 | No P0 or P1 findings. Ready. |
+| 7–9 | No P0. Only P1s, each with a clear, contained fix. |
+| 4–6 | A P0 with a contained fix, or several P1s clustered in one subsystem. |
+| 0–3 | A P0 in a core path (data loss, corruption, security, money), or findings that call the design itself into question. |
+
+P2 findings never lower the score below 10 on their own.
 
 ## Domains
 
