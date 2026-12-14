@@ -74,6 +74,11 @@ Keep Chromium behind Mia's work: start it with `open -g -n -a Chromium --args ..
 - A first tab that says who owns the window: a `data:text/html` page in that colour, titled with
   the issue number, showing the issue title, branch, and worktree path. Pass it as the launch URL.
 
+Whenever you touch Chromium, kill it when you are done: the browser, its `xvfb-run` wrapper, any
+dev server you started for it, and its `--user-data-dir` profile. Then check for other Chromium
+processes and clean those up too, whoever started them. A Chromium with no client on its debug port
+is abandoned. Leave alone a browser that a service manages, such as T3's `chrome-headless-shell`.
+
 ## Code quality
 
 - Keep It Simple, Stupid. Channel "yagni" unless told otherwise.
