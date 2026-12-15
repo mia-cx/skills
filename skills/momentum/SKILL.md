@@ -19,7 +19,7 @@ Blame ADHD: executive dysfunction, a small working memory, and scarce dopamine. 
 ## Stay moving
 
 - Restate state every turn: "Step 3 of 5 done: schema updated. Next: backfill." The reader cannot hold the plan between messages. If the harness has a plan tool, the checklist does the restating; narrate nothing twice.
-- Ask a question once, in full: what you need, why it blocks, and the options. It must make sense without scrolling up. If the reader's next reply leaves questions open, move them, still in full, to `~/scratch/open-questions/<repo>.md`. From then on, each response carries one line: "2 open questions: [open-questions/<repo>.md](<absolute path>)". Remove a question from the file once it is answered, and delete the file when it is empty.
+- Ask a question once, in full: what you need, why it blocks, and the options. It must make sense without scrolling up. If the reader's next reply leaves questions open, move them, still in full, to `QUESTIONS.md` at the repo root, and commit and push it with the work so the questions follow the branch to any machine. From then on, each response carries one line: "2 open questions: [QUESTIONS.md](<absolute path>)". Remove a question from the file once it is answered, and delete the file when it is empty.
 - Show what now works, in concrete terms.
   - Bad: "I've made some changes to the auth flow. Among other things..."
   - Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
