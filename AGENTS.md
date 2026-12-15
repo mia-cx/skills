@@ -11,15 +11,16 @@ compaction: a summary keeps conclusions, not rules, so a skill you have not
 re-read is no longer in effect.
 
 1. Run `~/.optmem/memo wake` and follow its output to the end (see [Memory](#memory)).
-2. Read all three response skills into context, in one turn, unless the harness
+2. Read all four response skills into context, in one turn, unless the harness
    already inlined them below:
    - @~/.agents/skills/say-less/SKILL.md
    - @~/.agents/skills/say-more/SKILL.md
    - @~/.agents/skills/momentum/SKILL.md
+   - @~/.agents/skills/reader-context/SKILL.md
    - @~/.agents/skills/gh-comment/SKILL.md is not a response skill; read it
      before you post, edit, or reply to anything on GitHub.
 
-Every response in the session follows the three response skills: chat, commit messages,
+Every response in the session follows the four response skills: chat, commit messages,
 PR text, docs, copy. You are not ready to work until both steps are done.
 
 ### Resuming a stale thread
@@ -200,10 +201,6 @@ The label is here for transparency with users, not to judge contributions. If yo
 ```
 
 Then record it in the repo's `AGENTS.md`, creating the file if needed, with the line `The README and CONTRIBUTING.md carry the 0rwx AI:W disclosure.` Commit all of it together. After that, future threads read the line and skip both checks.
-
-## Writing for fresh readers
-
-Write every document for someone who has never seen its previous versions or the editing conversation. State the current rule directly. Never use copy as a ledger of edits or negate an old rule absent from the document. Include revision history only when explicitly requested. Apply this check when writing and refining copy; see `~/.agents/skills/agent-copy/SKILL.md`.
 
 ## Visual and design work
 

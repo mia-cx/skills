@@ -9,9 +9,7 @@ How to write for agents. A skill, a rule file, a plan, and a subagent prompt are
 
 ## Fresh readers
 
-Write for a reader who has never seen earlier versions or the editing conversation. State the current instructions directly. Never treat a document as a ledger of edits or negate a discarded rule absent from the document. Include revision history only when explicitly requested.
-
-Before finishing, read the document on its own. Remove comparisons whose other side exists only in prior drafts or chat. For example, write "Creating a thread requires permission", not "Permission controls access, not thread count" when no count limit appears. Keep prohibitions that define current boundaries.
+An agent reader has only what the document says. Apply [reader-context](../reader-context/SKILL.md): define every term it depends on, and state current instructions without reference to earlier versions.
 
 ## Context pointers
 

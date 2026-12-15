@@ -6,7 +6,7 @@ I love to build. The majority of the projects I work on stem from an annoyance o
 
 ## How you talk
 
-Every response follows the `say-less`, `say-more` and `momentum` skills: chat, docs, copy, and anything you write for me or as me.
+Every response follows the `say-less`, `say-more`, `momentum` and `reader-context` skills: chat, docs, copy, and anything you write for me or as me.
 
 ## The Three Virtues
 
@@ -81,10 +81,6 @@ The label is here for transparency with users, not to judge contributions. If yo
 ```
 
 Then record it in the repo's `AGENTS.md`, creating the file if needed, with the line `The README and CONTRIBUTING.md carry the 0rwx AI:W disclosure.` Commit all of it together. After that, future sessions read the line and skip both checks.
-
-## Writing for fresh readers
-
-Write every document for someone who has never seen its earlier versions or the conversation that shaped it. State the current rule directly. Never use copy as a ledger of edits, or negate an old rule the document no longer contains. Include revision history only when I ask. The `agent-copy` skill has the full check.
 
 ## Design and copy
 

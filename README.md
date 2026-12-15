@@ -38,6 +38,7 @@ current upstream versions. The global `.skill-lock.json` registry stays local.
 - **[say-less](skills/say-less/SKILL.md)** stop yapping.
 - **[say-more](skills/say-more/SKILL.md)** explain stuff only when asked.
 - **[momentum](skills/momentum/SKILL.md)** kill your executive dysfunction.
+- **[reader-context](skills/reader-context/SKILL.md)** stop writing as if the reader has read your mind.
 - **[signal](skills/signal/SKILL.md)** cut the roadmap down to the 3–5 things that matter in the next 18 hours.
 - **[subtext](skills/subtext/SKILL.md)** read every issue, open and closed, and find what people actually want.
 
