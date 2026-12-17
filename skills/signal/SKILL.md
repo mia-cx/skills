@@ -1,6 +1,6 @@
 ---
 name: signal
-description: Use when the user plans their day or tomorrow, asks what to work on next, wants to prioritise, or asks to be caught up on a project, and when an agent picks or schedules the next tasks from a vision, roadmap, PRD, or wayfinder map.
+description: Use when the user plans their day or tomorrow, asks what to work on next, wants to prioritise, or asks to be caught up on a project or thread, and when an agent picks or schedules the next tasks from a vision, roadmap, PRD, or wayfinder map.
 ---
 
 # Signal
@@ -36,24 +36,19 @@ When no source states a destination, ask the user for it in one question before 
 
 ## Rebrief
 
-A **Rebrief** restores the context the pick assumes, so the user can pick a project back up where it was left. Include it when the user asks ("catch me up", "rebrief me") or when the project's newest commit, issue, and PR activity is more than a month old.
+A **Rebrief** returns the user to work where it was left, with the stale parts already cleared. Run it when the user asks ("catch me up", "rebrief me") or when the newest commit, issue, and PR activity is more than a month old. Asked inside a thread, it covers that thread's own PRs, issues, branches, and worktrees; otherwise the whole project.
 
-Scale its depth to the time away, measured from that newest activity:
+1. **Verify every in-flight item against live state.** Fetch origin, then check each open PR, branch, worktree, and delegate: already merged or closed? Does the problem still exist on the default branch? Has a newer PR or a teammate solved it? Does it still move toward the destination? Give each one a disposition, **Continue** or **Drop**, and choose Drop only on clear evidence, which you cite. Done when every item carries a disposition.
+2. **Do the AFK part before writing.** Modernize each Continue item that has drifted from its base, following the `modernize` skill: a MODERNIZE result is rebased and pushed, a REWORK result stops with the smallest credible rewrite. Rerun flaky CI. Stop processes the work started, by recorded handle only. Done when every Continue item is current or carries its blocker.
+3. **Batch the drops** into one HITL item: the exact list of PRs, issues, branches, and worktrees to close or delete, each with its evidence. On the user's go-ahead, close them all and settle their threads.
+4. **Write the Rebrief**, scaled to the time away:
+   - **Under a week**: one short paragraph: what moved and what waits on the user.
+   - **Up to a month**: one entry per Continue item, plus what moved underneath (base branch commits, releases, dependency or CI breakage).
+   - **Over a month**: the same, opening with the destination and the decisions that shaped the route so far.
 
-- **Under a week**: one short paragraph: what moved and what waits on the user.
-- **Up to a month**: one paragraph per heading below.
-- **Over a month**: every heading in full, opening with the destination and the decisions that shaped the route so far.
+Each entry is readable in 15 seconds: **what it is** (the problem, and why it still matters, in one sentence), **where it's at** (what is built, the modernize result, live CI and review state), and **what's left** (1–3 blockers or open questions). The link rides inside its name. Write summaries, never pointers: the user understands the item without opening it. Next steps go through Pick, not into the entry.
 
-The headings:
-
-- **Where it stopped**: the last things merged, decided, and asked for.
-- **In flight**: every open PR, branch, and worktree, with its state (green, approved, conflicting, stale) and what it needs next.
-- **Waiting on the user**: unanswered questions agents or contributors asked them in issues and PRs.
-- **Moved underneath**: what changed while the project sat: base branch commits, releases, dependency or CI breakage.
-
-Write summaries of the material, never pointers to it. For each PR, issue, or decision, say what it changes or decided and why it exists, in plain sentences, so the user understands it without opening it. The link rides inside its name.
-
-Stale in-flight work becomes candidates: rebases and CI reruns are AFK; merges and unanswered questions are HITL. After a Rebrief, open the Signal list with one small warm-up item ahead of the starred one, such as a merge or a reply, so the first action is a quick win.
+After a Rebrief, open the Signal list with one warm-up item ahead of the starred one, such as the drop batch, a merge, or a reply, so the first action is a quick win.
 
 ## Pick
 
