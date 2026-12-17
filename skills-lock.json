@@ -87,13 +87,6 @@
       "computedHash": "10c850aa0b1db151e2b196428c0166bebbb0ae307032d71bf1cadc82eb93e669",
       "commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559"
     },
-    "modernize": {
-      "source": "t3dotgg/tstack",
-      "sourceType": "github",
-      "skillPath": "skills/modernize/SKILL.md",
-      "computedHash": "01aceb93a7408157fc0038bc3e84e698e163ff4330a6da9f6358487ce8af3ddd",
-      "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
-    },
     "prototype": {
       "source": "mattpocock/skills",
       "sourceType": "github",
