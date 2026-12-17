@@ -29,6 +29,9 @@ __pycache__/
 # Claude's skill sync cache: a machine-local mirror of skills already in this repo.
 skills/synced/
 
+# Removed skills, kept locally for recovery.
+skills/.trash/
+
 # Skills owned by the `skills` CLI.
 # Local changes do not survive `skills update`: upstream a PR, or drop the
 # skill from the lock to take ownership of it here.
@@ -43,6 +46,7 @@ skills/handoff/
 skills/improve-codebase-architecture/
 skills/loop-me/
 skills/maintain-formal-verification-skill/
+skills/mole/
 skills/prototype/
 skills/research/
 skills/security-audit/

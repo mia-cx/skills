@@ -87,6 +87,13 @@
       "computedHash": "10c850aa0b1db151e2b196428c0166bebbb0ae307032d71bf1cadc82eb93e669",
       "commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559"
     },
+    "mole": {
+      "source": "tw93/Mole",
+      "sourceType": "github",
+      "skillPath": "skills/mole/SKILL.md",
+      "computedHash": "42d8a9e591df5a72ebbbef65cf321b11dfec127bfc80db649d7afd421d8289e3",
+      "commit": "c6ce40ae7ede97cab2a054a86e5d3fae6faff524"
+    },
     "prototype": {
       "source": "mattpocock/skills",
       "sourceType": "github",
