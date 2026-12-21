@@ -63,22 +63,30 @@ open and set `Emulation.setFocusEmulationEnabled({ enabled: true })` so backgrou
 keep running. Chromium removes the override when that session closes. Do not use Helium or browser
 extension automation for visual QA. Never use the T3 browser (the `preview_*` tools).
 
-Keep Chromium behind Mia's work: start it with `open -g -n -a Chromium --args ...`, open tabs with
-`Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or
-`Target.activateTarget`. Each new `--user-data-dir` profile gets:
+Use Mia's default Chromium profile, where she is signed in and Bitwarden is set up. Its debug port
+is 9223, because Helium holds 9222. Start it with `open -g -a Chromium --args --remote-debugging-port=9223`.
+Open tabs with `Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or
+`Target.activateTarget`.
 
-- Extensions on, plus Bitwarden: `--load-extension=<newest version folder under ~/Library/Application Support/Chromium/Default/Extensions/nngceckbapebfimnlniiiahkandclblb>`.
-  It keeps its store ID; Mia unlocks the vault herself.
+Make a separate `--user-data-dir` profile only when parallel sessions would conflict in the default
+one. Start it with `open -g -n -a Chromium --args --user-data-dir=<profile> ...`. A separate profile gets:
+
+- Bitwarden with its state, so Mia never sets it up again or redoes passkeys. Load it with
+  `--load-extension=<newest version folder under ~/Library/Application Support/Chromium/Default/Extensions/nngceckbapebfimnlniiiahkandclblb>`,
+  which keeps its store ID. Before the first launch, copy the `Local Extension Settings` and
+  `Managed Extension Settings` folders named `nngceckbapebfimnlniiiahkandclblb` from the default
+  profile into `<profile>/Default/`.
 - A random colour that no other running profile uses, so Mia can tell windows apart. Before the
   first launch, write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to
   `<profile>/Default/Preferences`.
 - A first tab that says who owns the window: a `data:text/html` page in that colour, titled with
   the issue number, showing the issue title, branch, and worktree path. Pass it as the launch URL.
 
-Whenever you touch Chromium, kill it when you are done: the browser, its `xvfb-run` wrapper, any
-dev server you started for it, and its `--user-data-dir` profile. Then check for other Chromium
-processes and clean those up too, whoever started them. A Chromium with no client on its debug port
-is abandoned. Leave alone a browser that a service manages, such as T3's `chrome-headless-shell`.
+When you are done with Chromium, close the tabs you opened in the default profile and stop any dev
+server you started for it. Kill a separate profile entirely: the browser, its `xvfb-run` wrapper,
+and its `--user-data-dir` folder. Then check for other separate-profile Chromium processes with no
+client on their debug port and clean those up too, whoever started them. Never delete the default
+profile. Leave alone a browser that a service manages, such as T3's `chrome-headless-shell`.
 
 ## Code quality
 
