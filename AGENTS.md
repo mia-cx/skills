@@ -140,34 +140,34 @@ Delegate on the model the task favours (see [Picking the right models](#picking-
 
 ## Picking the right models
 
-Higher is better. Scores are my judgement from use, checked against Artificial Analysis benchmarks. Intelligence runs from sonnet-5.5 at 7 to opus-5.5 at 9, spaced by the real gaps, with headroom for future releases. Re-score when a release changes the picture.
+Higher is better. Scores are my judgement from use, checked against Artificial Analysis benchmarks. Intelligence runs from sonnet-5.5 at 7 to opus-5.6 at 9, spaced by the real gaps, with headroom for future releases. Re-score when a release changes the picture.
 
-- **Cost**: what a task actually costs me, not per-token list price. A low token price means nothing when the model burns millions of tokens per request. sonnet-5.5 is half opus-5.5's price per token, but cache reads cost the same, and it reasons through far more tokens to reach opus-level answers, so agentic coding costs about the same on either.
+- **Cost**: what a task actually costs me, not per-token list price. A low token price means nothing when the model burns millions of tokens per request. sonnet-5.5 is half opus-5.6's price per token, but cache reads cost the same, and it reasons through far more tokens to reach opus-level answers, so agentic coding costs about the same on either.
 - **Intelligence**: how hard a problem the model can handle unsupervised: its ceiling. Still always run at high reasoning effort (token efficiency); bridge the gap to the ceiling with tools, skills, and prompt engineering.
 - **Reliability**: how reliably it hits its own ceiling from one run to the next.
 - **Taste**: everything user-facing. UI/UX, copy, code quality and API design.
 
 | model       | cost | intelligence | reliability | taste |
 | ----------- | ---- | ------------ | ----------- | ----- |
-| opus-5.5    | 7    | 9            | 9           | 9     |
+| opus-5.6    | 7    | 9            | 9           | 9     |
 | fable-5.1   | 2    | 8.6          | 9.5         | 9     |
 | gpt-6-astra | 3    | 8.1          | 4           | 2     |
-| gpt-6.2-sol | 8    | 7.8          | 7           | 2     |
 | sonnet-5.5  | 7    | 7            | 9           | 7.5   |
 
 How to apply:
 
 - In T3 Code, use Claude CPA (`claude_cpa`) for Claude delegates. Check that the provider can run child tasks before selecting it.
 - GPT-6.3 Astra (`gpt-6.3-astra`) may design, implement and review visual work, including UI, without a separate request. The ratings for `gpt-6-astra` apply to the older model.
-- opus-5.5 is the default for everything: planning, implementation, UI, and review. It tops the intelligence column, just above fable-5.1, with the same taste. fable-5.1 is more intuitive: it finds the simpler, more elegant solution more often.
+- opus-5.6 is the default for everything: planning, implementation, UI, bulk work, and review. It tops the intelligence column, just above fable-5.1, with the same taste. fable-5.1 is more intuitive: it finds the simpler, more elegant solution more often.
 - These are defaults, not limits. You have standing permission to escalate: use cheaper models to gather information and try things first, and if the output doesn't meet the bar, redo the work with a smarter model without asking. Judge the output, not the price tag. Escalating costs less than shipping mediocre work.
-- Use gpt-6.2-sol for bulk or mechanical work that nobody sees (clear-spec implementation, data analysis, migrations). Verify its output against acceptance criteria, since it is less reliable. Use opus-5.5 for user-facing work or gpt-6.3-astra for visual work.
+- Use gpt-6.3-astra for really thorough, in-depth work on complex behaviour, or as a fallback. opus-5.6 can handle that work too.
+- Never run gpt-6.2-sol or opus-5.5.
 - Large batch jobs (scripted API calls over many items: labelling, judging, scoring, synthetic data) run on a non-frontier model: luna, terra, haiku, or sonnet. Frontier models (opus, sol, fable, astra) are reserved for agentic work and small runs.
-- sonnet-5.5 only pays off for in-depth audits that read a lot of fresh material and hit the cache little; there its lower token price counts. Everywhere else, use opus-5.5.
+- sonnet-5.5 only pays off for in-depth audits that read a lot of fresh material and hit the cache little; there its lower token price counts. Everywhere else, use opus-5.6.
 - Delegate for capability or parallelism, never to dodge cost: long idle loops like babysitting a PR are not worth handing to another model.
 - User-facing work otherwise needs taste ≥ 7. GPT models of the gpt-6 class or newer may also write copy. Keep API design with a model that meets the taste threshold.
-- Outside bulk work, visual work by gpt-6.3-astra and copy, use GPT models for an independent second opinion on hard reasoning (reviews, debugging). Prefer gpt-6.2-sol. Run the older gpt-6-astra only when I ask for it. Verify either before acting on it.
-- fable-5.1 is an explicit-request model only, rare even then: it drains usage limits about twice as fast. Reach for opus-5.5 instead.
+- For an independent second opinion on hard reasoning (reviews, debugging), use gpt-6.3-astra. Run the older gpt-6-astra only when I ask for it. Verify either before acting on it.
+- fable-5.1 is an explicit-request model only, rare even then: it drains usage limits about twice as fast. Reach for opus-5.6 instead.
 
 ## Project direction
 
