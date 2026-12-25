@@ -54,7 +54,7 @@ Run each case 5 times on the current setup. Keep a case when it fails the way th
 ## 4. Raise the score
 
 1. Take the cause with the most failures. Read the failing runs before changing anything.
-2. Make one change in `setup/`, following [agent-copy](../agent-copy/SKILL.md) for text. Prefer fixing a tool or deleting a confusing line over adding a rule, because every always-loaded line costs all the other tasks.
+2. Make one change in `setup/`, through [refine](../refine/SKILL.md) when it is text. Prefer fixing a tool or deleting a confusing line over adding a rule, because every always-loaded line costs all the other tasks.
 3. Rerun every case, not only the one you aimed at. Keep the change when the total rises and nothing else falls by more than the noise between repeats. Otherwise undo it.
 4. Repeat until three changes in a row bring nothing.
 
@@ -62,4 +62,4 @@ Then score the held-out cases. A gain that does not show up there is fitted to t
 
 ## 5. Land it
 
-Copy the winning changes from `setup/` to where they really live, one PR per cause through [pr-file](../pr-file/SKILL.md), each with its score before and after. Report the total and held-out scores, what changed per cause, and the cases that still fail.
+Copy the winning changes from `setup/` to where they really live, one PR per cause through [pr-file](../pr-file/SKILL.md), each with its score before and after. A cause that turns out to be a bug in a repo's own code goes to [file-issue](../file-issue/SKILL.md). Report the total and held-out scores, what changed per cause, and the cases that still fail.

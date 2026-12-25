@@ -15,4 +15,4 @@ Apply [agent-copy](../agent-copy/SKILL.md) in full; Read it first if not already
 - Work re-derived across runs (a converter, a query, a validation) becomes `scripts/`.
 - Verify tool names, flags, and paths still exist: a skill caches the world and the world moves.
 
-When quality is contested or the description mis-triggers in practice, go empirical: run representative prompts with and without the skill and compare.
+When quality is contested or the description mis-triggers in practice, go empirical: run representative prompts with and without the skill and compare. [history-evals](../history-evals/SKILL.md) steps 2 and 3 give the test setup.

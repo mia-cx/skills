@@ -12,7 +12,7 @@ The user is not watching this thread. Your updates and final message go unread u
 - **"autopilot"** finishes at a PR that passes the gate, open and unmerged.
 - **"autopilot, ship it"**, or an explicit merge request in the same ask, finishes merged.
 
-Only an explicit "autopilot" grants this. Without it, each skill below keeps its own stopping point.
+Only an explicit "autopilot" grants this, or a skill the user started that says it runs on this grant, like `hygiene`. Without either, each skill below keeps its own stopping point.
 
 ## The grant
 

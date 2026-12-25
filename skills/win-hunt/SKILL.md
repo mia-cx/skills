@@ -10,17 +10,17 @@ An agent that looks for "some performance improvements" stops at the first few. 
 
 ## 1. Launch the hunter
 
-Start one long-running delegate on the strongest model, the way the user's instructions say to delegate, with this brief plus the repo path and how to run the app:
+Start one long-running delegate on the strongest model, the way the user's instructions say to delegate. Send this brief with the repo path, how to run the app, and the absolute path of [hygiene](../hygiene/SKILL.md):
 
 > Work from the premise that this app has a 10x+ performance win hiding in its runtime. Find it.
 >
-> Use lots of subagents to hunt everywhere it could be: startup, rendering, network, database, memory, background work. Measure what happens today before you propose anything. No number, no theory.
+> Read "Rules for every pass" in `<path to hygiene/SKILL.md>` first; they apply here.
 >
-> When you're confident in one, give it its own agent and worktree to build the fix and measure before and after. Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection.
+> Use lots of subagents to hunt everywhere it could be: startup, rendering, network, database, memory, background work. No number, no theory.
 >
-> File a PR for each win with the `pr-file` skill. Open each description with "10WH (10x Win Hunt)", then the before and after numbers.
+> When you're confident in one, give it its own agent and worktree to build the fix. Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection.
 >
-> Keep a running rank of the PRs by size of win and level of risk (high, medium and low for each). Fit the number of agents to the machine's free memory, and run one benchmark at a time.
+> Label the PRs `10WH (10x Win Hunt)`, and keep a running rank of them by size of win and level of risk.
 
 If the hunter cannot start agents of its own, have it return its measured candidates, and launch the builders yourself.
 
@@ -34,4 +34,4 @@ Name the areas it has not measured yet. When a win did reach 10x, say so and sen
 
 ## 3. Stop
 
-Stop after two rounds in a row without a new measured win, or when the user says so. Report the PRs in one table, high win and low risk first, with before and after numbers, and every area measured with what it showed. Say plainly whether a 10x turned up.
+Stop after two rounds in a row without a new measured win, or when the user says so. Report as hygiene's rules describe, and add every area measured with what it showed. Say plainly whether a 10x turned up.

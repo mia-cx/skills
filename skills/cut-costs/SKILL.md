@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Cut costs
 
-Dig through the codebase for everything that costs the user money or makes their users wait, and ship what holds up.
+Dig through the codebase for everything that costs the user money or makes their users wait, and ship what holds up. "Rules for every pass" in [hygiene](../hygiene/SKILL.md) apply here; the steps below add to them.
 
 ## 1. Get the numbers
 
@@ -28,17 +28,14 @@ Follow the money: start with the service that costs the most and the request tha
 
 ## 3. Try to kill each idea
 
-Before any work starts, give each idea to a separate agent whose job is to prove it wrong: the path is rarely hit, the cache would serve stale data, the saving is smaller than claimed, something else depends on it. Build only the survivors.
+Ask the second agent for the ways a saving falls apart: the path is rarely hit, the cache would serve stale data, the saving is smaller than claimed, something else depends on it.
 
 ## 4. Ship
 
-- One small PR per win, each with its own agent and worktree, filed with [pr-file](../pr-file/SKILL.md), with before and after numbers.
-- Each PR is watched with [babysit](../babysit/SKILL.md) until CI is green and the review comments are handled.
-- Merge the easy wins with no downside yourself, through [pr-merge](../pr-merge/SKILL.md). Running this skill is the permission for those.
-- Anything that touches billing, auth, migrations or deleting data waits for the user, and so does every change on the provider's side, such as a plan, a limit or a setting.
+Label: `COST WIN`. Running this skill is also the "ship it" that `autopilot` asks for, on low-risk PRs only: merge the easy wins with no downside yourself. Anything that touches billing, auth, migrations or deleting data waits for the user, and so does every change on the provider's side, such as a plan, a limit or a setting.
 
 ## 5. Go again
 
 When you run out of ideas, ask a fresh agent "how else can we trim <the biggest remaining cost>?", with the list of what was already tried. Database trips are a good first question. Stop when two rounds in a row find nothing worth shipping.
 
-Report the monthly cost and the slowest requests before and after, the merged PRs, the PRs waiting for the user, and the ideas that died with the reason. Mark a saving as estimated until a bill or usage graph confirms it.
+Open the report with the monthly cost and the slowest requests before and after. Mark a saving as estimated until a bill or usage graph confirms it.
