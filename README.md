@@ -92,6 +92,10 @@ Written for my ADHD brain.
 - **[review-council](skills/review-council/SKILL.md)** the same, with every provider reviewing each head at once.
 - **[babysit](skills/babysit/SKILL.md)** watch a PR's reviewers, fix what is real, resolve threads, repeat until green.
 - **[autopilot](skills/autopilot/SKILL.md)** issue to mergeable PR while you're away; add "ship it" to merge too.
+- **[hygiene](skills/hygiene/SKILL.md)** deep-clean a repo in seven passes: history, compute, tool calls, tests, CI, slop, backlog.
+- **[win-hunt](skills/win-hunt/SKILL.md)** hunt for the hidden 10x performance win, and don't settle for the first few.
+- **[cut-costs](skills/cut-costs/SKILL.md)** find what costs money or makes users wait, ship the fixes one small PR at a time.
+- **[history-evals](skills/history-evals/SKILL.md)** turn the mistakes your agents keep making into an eval, then fix the setup until it passes.
 
 ## Inspirations
 
@@ -110,6 +114,8 @@ Written for my ADHD brain.
   - [writing-for-agents](https://skills.sh/mattpocock/skills/writing-for-agents) by Matt Pocock
 - autopilot & review-council
   - [full-send, full-stop, council](https://github.com/t3dotgg/tstack) by Theo
+- hygiene, win-hunt, cut-costs & history-evals
+  - [Prompts that improve most codebases](https://x.com/theo/status/2136193752117252340) by Theo
 - gtm, seo, marketing-agents
   - Free Game, a private marketing course distilled from free posts on X
   - [The Ultimate Guide to Organic Marketing & Content](https://x.com/ryangrowthh/status/2116221594267730298) by Ryan
