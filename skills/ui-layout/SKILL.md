@@ -33,7 +33,7 @@ Use representative content with enough variation to expose layout problems. Long
 
 ## Keep layout stable
 
-Treat unintended content shift as a bug. Loading, hover, focus, selection, count changes, and transient controls must preserve surrounding geometry and hit targets. Reserve space for changing labels, counts, media, and loading states. Put menus and popovers in overlays, outside layout flow.
+Treat unintended content shift as a bug. Loading, hover, focus, selection, count changes, and transient controls must preserve surrounding geometry and hit targets. Reserve space for changing labels, counts, media, and loading states. Numbers that change or line up in columns use `font-variant-numeric: tabular-nums`, so every digit has the same width. Put menus and popovers in overlays, outside layout flow.
 
 Explicit layout changes, such as expanding a section, may reflow content. Keep the trigger, row controls, and content columns aligned. Animating an unintended shift does not make it acceptable.
 

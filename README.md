@@ -110,6 +110,7 @@ Written for my ADHD brain.
   - [ui-ux-pro-max](https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) by nextlevelbuilder
   - [extract-design-system](https://skills.sh/arvindrk/extract-design-system/extract-design-system) by arvindrk
   - [better-*](https://github.com/jakubkrehel/skills) by jakubkrehel
+  - [25 UI details](https://x.com/the_luckforest/status/2136515902065525065) by Luckforest
 - agent-copy & refine-*
   - [writing-for-agents](https://skills.sh/mattpocock/skills/writing-for-agents) by Matt Pocock
 - autopilot & review-council

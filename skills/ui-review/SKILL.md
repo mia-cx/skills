@@ -19,6 +19,8 @@ Test each supported theme.
 
 Perform the main journey with the UI. Confirm that saved changes appear where expected, cancellation preserves the correct data, and failures permit recovery. Verify reload when persistence matters. A screenshot alone does not prove an interaction works.
 
+Operate each control covered by [interaction-details](../ui-style/references/interaction-details.md) and compare it with its entry, including once with reduced motion on.
+
 Run the checks in [ui-a11y](../ui-a11y/SKILL.md) on the rendered interface.
 
 ## Audit the content

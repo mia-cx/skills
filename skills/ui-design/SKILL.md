@@ -24,7 +24,7 @@ Build one meaningful screen, render it, and inspect it before extending its patt
 Composition, typography, color, density, shape, and navigation are chosen together. The stages order the work, not the decisions. For a new screen or page, read each stage's SKILL.md as you enter it. For a narrow task, read only the stage it names.
 
 1. [ui-layout](../ui-layout/SKILL.md): the product's work, its journey, the composition that carries it, and stable geometry across states.
-2. [ui-style](../ui-style/SKILL.md): typography, color, shape, tokens, color modes, and `DESIGN.md`.
+2. [ui-style](../ui-style/SKILL.md): typography, color, shape, tokens, color modes, how controls behave and move, and `DESIGN.md`.
 3. [ui-copy](../ui-copy/SKILL.md): every string the interface shows.
 4. [ui-a11y](../ui-a11y/SKILL.md): the interaction contract of every control.
 5. [expressive-web](../expressive-web/SKILL.md): scroll, spatial, animated, and GPU experiences, for expressive or marketing assignments only.
