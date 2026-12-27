@@ -29,6 +29,9 @@ __pycache__/
 # Claude's skill sync cache: a machine-local mirror of skills already in this repo.
 skills/synced/
 
+# Installed by the `sentry` binary, matched to its version.
+skills/sentry-cli/
+
 # Removed skills, kept locally for recovery.
 skills/.trash/
 
