@@ -11,7 +11,7 @@ Read these in one turn before you start: [say-less](../say-less/SKILL.md), [say-
 
 ## 1. Read the repo
 
-Read the README, `CONTEXT.md`, `DIRECTION.md`, the research notes (`docs/research/`, `research/`, ADRs), and the code behind each feature you might write about. Check the repo's visibility with `gh repo view --json visibility`.
+Read the README, `GLOSSARY.md` (or `CONTEXT.md`), `DIRECTION.md`, the research notes (`docs/research/`, `research/`, ADRs), and the code behind each feature you might write about. Check the repo's visibility with `gh repo view --json visibility`.
 
 Then read the GitHub history. It holds most of the *why*: PRDs and their sub-issues, wayfinder maps, issues, and pull requests both open and closed, with their review threads. A closed PR that never merged is often the obvious version Mia rejected, with her reason in the thread.
 
@@ -84,7 +84,7 @@ Then the body, in this shape:
 
 Rules for every sentence:
 
-- **Plain words.** CONTEXT.md terms are for your grounding. In the post, "the artist", not "the Author"; "a name it hides", not "a Redacted name". Explain a term once, where the reader first needs it.
+- **Plain words.** Glossary terms are for your grounding. In the post, "the artist", not "the Author"; "a name it hides", not "a Redacted name". Explain a term once, where the reader first needs it.
 - **Prose that thinks out loud**, like Mia's posts. A list only for a procedure or a recap.
 - **Code**: in a private repo, quote the smallest snippet that proves the claim, 10 lines at most. In a public repo, link the file at a commit (`https://github.com/<owner>/<repo>/blob/<sha>/<path>#L<a>-L<b>`) and quote only when the snippet is the point.
 - **Links prove, they don't decorate.** Link where a reader would doubt the claim or want to dig in, a few per section at most. When the thing itself is live (a dashboard, a store listing), link that over its docs or source. Your full claim-to-source list goes in the hand-back, not the post.

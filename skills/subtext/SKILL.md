@@ -21,7 +21,7 @@ It writes `issues.json` and `prs.json` to a fresh temp dir (named on stderr) for
 
 The tracker holds only what someone filed. Also read:
 
-- `DIRECTION.md`, `CONTEXT.md`, and `.out-of-scope/`: the stated vision, the domain terms, and past rejections.
+- `DIRECTION.md`, `GLOSSARY.md` (or `CONTEXT.md`), and `.out-of-scope/`: the stated vision, the domain terms, and past rejections.
 - Specs, wayfinder maps, ADRs, and the owner's notes, including gitignored ones: the owner's unfiled wants live there.
 - The branch where the work happens. When open PRs target a long-lived branch, read code and docs there and diff them against the default branch: what the branch drops is a finding.
 
@@ -35,7 +35,7 @@ Done when every edge kind is counted and each odd one is read.
 
 These are links nobody wrote down. Two items share a need when they share any of:
 
-- **A domain concept under different words.** Translate each request into the terms in `CONTEXT.md`, or into plain nouns when there is none. "Sync is slow" and "offline mode" may both be about trusting local state.
+- **A domain concept under different words.** Translate each request into the glossary's terms, or into plain nouns when there is none. "Sync is slow" and "offline mode" may both be about trusting local state.
 - **A code area.** Issues whose fixes touched the same files, or would.
 - **A workaround.** A user describing what they do instead is describing the need directly.
 - **A recurrence.** The same request reopened, refiled, or +1'd across months, especially after a not-planned close.

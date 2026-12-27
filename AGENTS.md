@@ -178,7 +178,7 @@ Each repo keeps its long-term direction in `DIRECTION.md` at the root: what the 
 - Cap it by the kind of content, not by length. It holds only the purpose, the heading, the current state and the decisions, each stated as its conclusion. Study results, measurements, experiment write-ups, changelogs and specs go in their own files (for example `docs/research/<study>.md`); DIRECTION states the conclusion and links the file.
 - Create it lazily, the first time there is direction worth writing down.
 - Only the thread that owns the project edits it. Subagents put direction-relevant findings in their report instead, so parallel edits never collide.
-- Terms go in `CONTEXT.md` (see `domain-modeling`). Implementation decisions go in code comments and ADRs.
+- Terms go in `GLOSSARY.md`, or in `CONTEXT.md` where the repo already keeps them there (see `domain-modeling`). Never keep both. Implementation decisions go in code comments and ADRs.
 
 ## AI disclosure
 
