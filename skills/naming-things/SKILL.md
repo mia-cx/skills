@@ -11,19 +11,21 @@ One word, one to three syllables. Slim, quick, smooth, rhythmic. It should sound
 
 What moment would someone miss if this disappeared? A writer can cut a line they love because they can use it in another piece. *Write* names the industry. *Cut* gives you somewhere to dig.
 
-Who else does that? What does a gardener keep after pruning? What does a film editor leave on the floor? Borrow the vocabulary of another craft.
+Who else does that? A tailor cuts cloth to fit. A film editor cuts footage for pace. Borrow the vocabulary of another craft.
 
 ## Follow the word back
 
-Look up that precise sense across languages and language families. Trace promising words back three, four, five layers or more. Watch for an older meaning that captures a second part of the brief.
+Look up that precise sense across languages and language families. Trace promising words back three, four, five layers or more. Then follow the root forward into another language. Look for a shift in meaning that captures a second part of the brief.
 
 Check each step in a dictionary. Translations start new branches. Only documented descent counts as history. Mark reconstructed forms and switch branches where the evidence runs out.
 
-[Italian *tagliare*](https://www.treccani.it/vocabolario/tagliare/) “to cut” leads back through Old French *tailler* and Late Latin *taliare* to Latin *talea*. In Italian a [*talea*](https://www.treccani.it/vocabolario/talea/) is a plant cutting. The bit you cut off can grow into a whole new piece.
+[Tailor](https://www.etymonline.com/word/tailor) goes back through Old French *tailleor* “cutter”, *tailler* “to cut” and Late Latin *taliare* to Latin *talea*. Follow that root into Italian and a [*talea*](https://www.treccani.it/vocabolario/talea/) is a plant cutting. That’s the writer’s whole idea. The bit you cut off can grow into a new piece.
+
+When naming a family of products, look for cousins from the same root whose meanings suit different jobs. Make sure people can tell the names apart by ear.
 
 ## Change it by ear
 
-Keep the original in contention. Move the stress, drop a syllable, soften a consonant. Change one sound at a time.
+Keep the original in contention. Move the stress, drop a syllable, soften a consonant. Make one change at a time. Aim for one clear beat and a quick release.
 
 Try *ta-LEH-a*, *TA-le-a*, *TA-la*, *TAL* in “I saved that line in ___.” Feel the difference between stopping on the *l* and opening back up into *a*. *Tala* and *Tal* are our edits here. Neither inherits the definition “plant cutting.”
 
