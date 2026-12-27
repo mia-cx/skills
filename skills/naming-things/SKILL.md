@@ -31,6 +31,23 @@ Try *ta-LEH-a*, *TA-le-a*, *TA-la*, *TAL* in “I saved that line in ___.” Fee
 
 Keep one root audible. Reject two vaguely relevant words glued together, even in lowercase. If everything sounds alike, go back to a different verb.
 
+## What makes a name fit
+
+Study the connections. A deep search can still lead to an everyday word.
+
+| Name | What makes it fit |
+| --- | --- |
+| **Maal** | Dutch for [“meal”](https://anw.ivdnt.org/article/maal). One syllable names the thing you’re planning. |
+| **Textile** | It weaves your agents and Discord together. |
+| **Caelestis** | Read Wplace as “world-place.” The overlay is the sky above that world. Latin *caelestis* means [“of the sky.”](https://www.behindthename.com/name/caelestis) |
+| **Remora** | A remora lives in symbiosis with a larger fish it attaches to. The software attaches latent memory to a model whose weights stay frozen. Say *Remora* and you can hear *memory* and *remember* in it, too. |
+| **Wadjet** | The [Eye of Horus](https://www.metmuseum.org/art/collection/search/547767) (*wedjat*) gives a screenshot app both a name and a symbol. |
+| **Thalia** | A media server named for the [Greek Muse of comedy](https://kataloget.thorvaldsensmuseum.dk/en/A330) puts the entertainment first. |
+| **Ditherette** | Keep *dither* audible and let *-ette* put a little kick on the last beat. |
+| **Moda** | *Mod* does double duty. The whole Minecraft mod and plugin ecosystem was modular. The final *a* gives the name a second beat. |
+
+Listen for a second connection like Remora’s. A sound can suggest what the thing does even when the words have separate histories.
+
 ## Make the cut
 
 - Hide the story. Can you say it at speed, spell it after hearing it once and pronounce it on sight?
