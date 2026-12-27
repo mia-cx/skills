@@ -46,6 +46,7 @@ Written for my ADHD brain.
 
 ## Other cool stuff
 
+- **[naming-things](skills/naming-things/SKILL.md)** dig through word histories across languages until you find one word that rolls off the tongue.
 - **[ui-design](skills/ui-design/SKILL.md)** my take on ui design, in six stages:
   - **[ui-layout](skills/ui-layout/SKILL.md)** the product's work, its journey, and a composition that holds still.
   - **[ui-style](skills/ui-style/SKILL.md)** type, color, shape, tokens, themes, DESIGN.md.
