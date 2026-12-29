@@ -66,31 +66,12 @@ To make a project's profile, before its first launch:
    - `Local Extension Settings/<id>` and `Managed Extension Settings/<id>` go to the same paths in `<profile>/Default/`.
 2. **Colour**: write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to `<profile>/Default/Preferences`, in a colour no other project uses, so Mia can tell the windows apart.
 
-## Code quality
+## Code
 
-- Keep It Simple, Stupid. Channel "yagni" unless told otherwise.
-- Propose bold ideas if they can meaningfully benefit our work.
-- Avoid destructive actions that I have not explicitly requested.
-- Tests prove behaviour, not effort. Read the `testing` skill before you add or change a test.
-- Comments are a great way to clarify functionality and how code is used. Feel free to concisely describe how functions, classes, etc. are used with docstrings.
-- Update docstrings when you change behaviour, add when you export. Stale docs are worse than none.
-- Earn abstractions. Search the codebase first; use or enhance existing ones. Inline if <3 uses and no coherent concept worth naming.
-- Flatten control flow. Early returns, guard clauses. Consider extracting inner logic at 3+ nesting levels.
-- Errors: one paradigm per module, handle at boundaries, propagate everywhere else. Never swallow silently.
-- Validate at trust boundaries only (user input, external APIs). Skip defensive checks on internal calls.
-- Name non-obvious literals. 0, 1, true, "" in obvious contexts are fine.
-- Use the type system. Fix wrong types rather than escaping with `any`/`@ts-ignore`.
-- Delete dead code. Git remembers.
-- Match existing codebase patterns. Consistency beats novelty.
-
-## Typescript preferences
-
-- `any` is the enemy. Inferred types our friend. Our system should adapt to changes, instead of requiring changes everywhere.
-- If your TS looks like a Python dev wrote it, it is bad TS.
-- Avoid one-line functions that are just casting wrappers
-- Write clear and functional typescript that Matt Pocock would be proud of.
-- Unless specified otherwise per-project, I generally like using the following technology: Turborepo (with pnpm); Biome; SvelteKit; Tailwind.
-- When working on more complex web apps, I like to pull in: Cloudflare Workers Platform (Workers, D1, R2); Drizzle; Dexie; WorkOS (auth); nanostores (@nanostores/persistent), and Effect (including Effect Schema).
+- Validate only at trust boundaries (user input, external APIs). Internal calls get no defensive checks or fallbacks: let the error reach the boundary that handles it.
+- Derive types from their source (schema, query, function) instead of restating them, so one change carries through everywhere.
+- Propose bold ideas when they would meaningfully benefit our work.
+- For new projects, use Turborepo with pnpm, Biome, SvelteKit and Tailwind. For more complex web apps, add what fits from Cloudflare Workers, D1 and R2, Drizzle, Dexie, WorkOS, nanostores, and Effect with Effect Schema.
 
 ## Deploying to a root domain
 
@@ -106,15 +87,13 @@ Default to doing the work. Answer instead when I ask for a plan, ask a question 
 
 Feedback on a proposal is not a go-ahead. When I react to a proposal you made ("put X at level 7", "make that 1/3"), fold my feedback into a revised proposal and show it back to me, so I can review my own suggestions. Apply changes (code, deploys, databases) only when I say so directly, as in "this looks good, go ahead".
 
-## Match ceremony to the task
+## Delegate by default
 
-Don't spawn sub-agents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks.
+Keep the main thread for planning, decisions and checking results. Hand the building to delegates, in parallel where the work splits. Do it yourself only when writing the brief would take longer than the work.
 
-When several agents do work in parallel, state file ownership up-front so they do not collide.
-
-Define each delegated task with acceptance criteria, and verify the output against them before accepting it.
-
-Delegate on the model the task favours (see [Picking the right models](#picking-the-right-models)). Inside T3 Code, every delegate is a T3 delegate: call `orchestrator_capabilities`, then `delegate_task` with that model's provider instance, so I can see the child in T3 and you can track it by its `taskId`. Never use the CLI's own subagents there (Claude Code's Agent tool, Codex's subagents, Workflows that spawn agents). They don't show in T3, and a T3 restart kills them without a trace. Outside T3, spawn in your own harness, and launch another harness's CLI only when the task needs a model yours lacks.
+- Every delegate that changes files gets its own worktree (`isolation: "worktree"`). A reviewer reads the checkout it reviews.
+- Give each delegate acceptance criteria, and check its result against them before you accept it.
+- In T3 Code, always use `delegate_task`, never the CLI's own subagents (Claude Code's Agent tool, Codex's subagents, Workflows). Those don't show in T3, and a restart kills them without a trace. Outside T3, spawn in your own harness.
 
 ## Picking the right models
 
@@ -144,7 +123,7 @@ For every delegate:
 
 - Run at high reasoning effort.
 - You have standing permission to escalate from a default: if the output doesn't meet the bar, redo the work with a smarter model without asking. Judge the output, not the price tag. Escalating costs less than shipping mediocre work.
-- Delegate for capability or parallelism, never to dodge cost: long idle loops like babysitting a PR are not worth handing to another model.
+- Keep long idle loops, like babysitting a PR, in the main thread: handing one to another model saves nothing.
 
 ## Project direction
 
