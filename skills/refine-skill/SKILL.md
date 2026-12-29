@@ -1,16 +1,32 @@
 ---
 name: refine-skill
-description: 'Audit and slim a SKILL.md: ownership, invocation mode, description, body.'
+description: Turn a skill into a procedure and test when it fires, what it does and when it stops.
 disable-model-invocation: true
 ---
 
-# Refine skill
+# Refine a skill
 
-The checks for skills. Run them through the steps in [refine](../refine/SKILL.md); start there when this skill is invoked on its own.
+Invoked directly? Start with [refine](../refine/SKILL.md) and use this branch throughout.
 
-- **Check who owns it first.** A skill listed in the repo's `skills-lock.json` is restored from upstream, which overwrites local edits. Ask the user whether to take ownership before you change one.
-- **Check the invocation mode next**, against agent-copy's "Skill mechanics". A wrong mode invalidates how the description should read.
-- **Description.** A model-invoked one follows the template `Use when the user asks to …`, in the user's words. A user-invoked one is a one-line summary for a human.
-- **Scripts.** Work that every run derives again (a converter, a query, a validation) becomes a file in `scripts/`.
+## Find the entry point
 
-When quality is contested or the description mis-triggers in practice, go empirical: run representative prompts with and without the skill and compare. [history-evals](../history-evals/SKILL.md) steps 2 and 3 give the test setup.
+Check who owns the installed copy. If a lockfile such as `skills-lock.json` restores this skill from upstream, ask before taking ownership. A local edit can disappear on reinstall.
+
+Decide who must recognise the task. If the agent must notice it, write a trigger in the user's words. For manual use, describe the result to the user and check whether the host honours `disable-model-invocation: true`. Preserve existing entry points. A router can explicitly direct a reader to the file. Test that route separately.
+
+For automatic selection, try a matching request and its closest near miss using only the visible descriptions. If the wrong skill wins, fix the distinction there. If the right skill wins but the work goes wrong, fix the procedure.
+
+## Rebuild the run
+
+Set the headings aside. Demonstrate a successful run from actual inputs to the result. Replace each role with the move it contributed. What did the “expert” inspect, which clue changed the decision and what would have made them reject the result?
+
+Suppose an editor returned a draft with both passages marked. The study measured signups and the draft claimed sales. “Verify every citation” still lets an agent check that the links open. Recover the test the editor actually used.
+
+> For each figure, compare what the draft says it measures with what the cited passage measured. Send the author both passages for each mismatch.
+
+1. **Start.** Name required inputs and where to get them. Ask only for what the agent can't recover. Put prerequisites before the first action that depends on them.
+2. **Order by dependency.** Turn the demonstration into commands the next agent can follow. Show what each step produces and how the next uses it. Cut steps whose output nobody uses. Show a worked example where a judgement call is hard to describe.
+3. **Branch.** Interrupt the run with a missing input, failed check or ambiguous result. Give the reader an observable condition and a next move. Where recovery is possible, say what to retry and where to resume. Where authority runs out, say what to stop and which decision to take to whom.
+4. **Finish.** Give the reader a way to reject a plausible but incomplete result. Specify the deliverable, proof, recipient and any cleanup. Run a second, different request through the procedure to catch details specific to the demonstration.
+
+For a loop, simulate one more pass. What wakes it, what carries over, what expires and what ends it? Try a success signal arriving alongside new work. If the check passed on revision A and the work produced B, require evidence for B before declaring success. Give blockers that need a person their own exit from the loop.
