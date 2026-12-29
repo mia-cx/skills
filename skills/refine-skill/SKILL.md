@@ -1,6 +1,6 @@
 ---
 name: refine-skill
-description: Turn a skill into a procedure and test when it fires, what it does and when it stops.
+description: Turn a skill into a procedure an agent can follow cold, and test when it fires, what it does, and when it stops.
 disable-model-invocation: true
 ---
 
@@ -8,25 +8,37 @@ disable-model-invocation: true
 
 Invoked directly? Start with [refine](../refine/SKILL.md) and use this branch throughout.
 
+A skill is a standard operating procedure: when it starts, what it needs, what to do in which order, how to decide, and what finished looks like. Its value is the procedure. Roles, motivation, and background are packaging.
+
 ## Find the entry point
 
-Check who owns the installed copy. If a lockfile such as `skills-lock.json` restores this skill from upstream, ask before taking ownership. A local edit can disappear on reinstall.
-
-Decide who must recognise the task. If the agent must notice it, write a trigger in the user's words. For manual use, describe the result to the user and check whether the host honours `disable-model-invocation: true`. Preserve existing entry points. A router can explicitly direct a reader to the file. Test that route separately.
-
-For automatic selection, try a matching request and its closest near miss using only the visible descriptions. If the wrong skill wins, fix the distinction there. If the right skill wins but the work goes wrong, fix the procedure.
+- **Owner.** A skill that `skills-lock.json` restores from upstream loses local edits on reinstall. Ask before you take ownership.
+- **Who fires it.** When the agent must notice the moment, write the trigger as `Use when the user asks to …`, in the user's words. When only a person fires it, set `disable-model-invocation: true` and describe the result to that person. Keep entry points that other skills or people use.
+- **Whether it fires.** Try three matching requests and the two nearest misses against nothing but the visible descriptions. If the wrong skill wins, fix the distinction there. If the right one wins and the work goes wrong, fix the procedure.
 
 ## Rebuild the run
 
-Set the headings aside. Demonstrate a successful run from actual inputs to the result. Replace each role with the move it contributed. What did the “expert” inspect, which clue changed the decision and what would have made them reject the result?
+Set the headings aside and demonstrate one successful run, from real inputs to the result. Replace each role with the move it stood for: what did the expert inspect, which clue changed the decision, and what would have made them reject the result?
 
-Suppose an editor returned a draft with both passages marked. The study measured signups and the draft claimed sales. “Verify every citation” still lets an agent check that the links open. Recover the test the editor actually used.
+> **Before:** You are a meticulous senior editor. Verify every citation.
+>
+> **After:** For each figure, compare what the draft says it measures with what the cited passage measured. A study of signups doesn't support a claim about sales. Send the author both passages for each mismatch.
 
-> For each figure, compare what the draft says it measures with what the cited passage measured. Send the author both passages for each mismatch.
+Then write the run down as a procedure:
 
-1. **Start.** Name required inputs and where to get them. Ask only for what the agent can't recover. Put prerequisites before the first action that depends on them.
-2. **Order by dependency.** Turn the demonstration into commands the next agent can follow. Show what each step produces and how the next uses it. Cut steps whose output nobody uses. Show a worked example where a judgement call is hard to describe.
-3. **Branch.** Interrupt the run with a missing input, failed check or ambiguous result. Give the reader an observable condition and a next move. Where recovery is possible, say what to retry and where to resume. Where authority runs out, say what to stop and which decision to take to whom.
-4. **Finish.** Give the reader a way to reject a plausible but incomplete result. Specify the deliverable, proof, recipient and any cleanup. Run a second, different request through the procedure to catch details specific to the demonstration.
+1. **Start.** Name the inputs and where to get them, and ask only for what the agent can't recover itself. Put each prerequisite before the first action that needs it.
+2. **Order.** Give each step what it produces and how the next step uses it. Cut steps whose output nobody uses. Show a worked example where a judgement is hard to describe.
+3. **Decide.** Interrupt the run with a missing input, a failed check, and an ambiguous result. Give each an observable condition and a next move: what to retry, where to resume, or which decision to take to whom.
+4. **Finish.** Read each step as an agent looking for the earliest excuse to stop. Replace "verify" or "handle" with evidence that would reject a plausible but incomplete result. Name the deliverable, its proof, who gets it, and any cleanup.
 
-For a loop, simulate one more pass. What wakes it, what carries over, what expires and what ends it? Try a success signal arriving alongside new work. If the check passed on revision A and the work produced B, require evidence for B before declaring success. Give blockers that need a person their own exit from the loop.
+Run a second, different request through the draft, to catch details that belong only to the first.
+
+## Test loops and scripts
+
+- **List every outcome** a step or script can produce: success, failure, blocked, timed out, cancelled elsewhere. Each one leads to a next step, the finish, or a person. A blocker that needs a person gets its own way out of the loop.
+- **Run one more pass of each loop.** What wakes it, what carries over, what expires, what ends it? When a check passed on version A and the work then produced B, B needs its own evidence.
+- **Read each script the skill calls.** Compare its arguments, units, starting state, exit codes, and idea of "done" with what the skill claims.
+
+## Place the material
+
+The body holds what every run needs. Detail for one path goes in `references/`, behind a pointer at the fork. Work that runs keep rebuilding goes in `scripts/`. A procedure another skill owns stays there, behind a link. Write paths relative to the skill's folder, and name one harness's tools only where the step says what the others do.

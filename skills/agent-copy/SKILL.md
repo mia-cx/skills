@@ -1,9 +1,11 @@
 ---
 name: agent-copy
-description: Use when writing instructions another agent will follow, including a subagent brief, skill, rule or plan.
+description: 'Use when writing text another agent will follow: a skill, rule or memory file, plan, or subagent prompt.'
 ---
 
 # Write for the agent doing the work
+
+How to write instructions for agents. To rework an existing document, use [refine](../refine/SKILL.md), which applies this one.
 
 Start with a request the reader might actually receive. Apply [reader-context](../reader-context/SKILL.md) from the moment the reader must act. A subagent may have only its brief. A skill may run after a dozen other instructions. What can this reader already see, and what choice is still open?
 
@@ -15,6 +17,8 @@ Hide the sentence. Finish “Without this, given [input], the agent would [actio
 - Keep a reason when it lets the reader handle a new case. “Match on invoice ID because different customers can share a name” also settles what to do with two identical names.
 - Use familiar terms where they carry the whole meaning. “Quote verbatim” settles wording. “Review thoroughly” leaves the extent of the review open. Name the set to cover and how to tell when it's exhausted.
 - State the useful next move. Keep explicit prohibitions where they bound authority, with the permitted way forward. Keep exact strings where another tool or reader matches them.
+- Describe the work, not a character. “You are a senior reviewer” hides the procedure. Write what that reviewer checks, in what order, and what would make them say no.
+- State what applies now, with no reference to earlier drafts or to the conversation that produced the text.
 
 ## Choose when to spend context
 
