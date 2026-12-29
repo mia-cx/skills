@@ -54,17 +54,17 @@ Mia browses in Helium. Agents test in Chromium (Blink) and Zen (Gecko), so she c
 
 - When Mia must sign in or approve something, give her the link to open in Helium.
 - Do every visual check in Chromium over CDP, never in Helium, through a browser extension, or in the T3 browser (`preview_*`).
-- Use the default profile, where Mia is signed in and Bitwarden works: `open -g -a Chromium --args --remote-debugging-port=9223` (Helium holds 9222).
+- Every project gets its own Chromium profile, `~/.t3/chromium-profiles/<repo name>`, shared by all its sessions and worktrees. If it doesn't exist yet, make it as described below.
+- Read the project's debug port from the first line of `<profile>/DevToolsActivePort`. If that port answers, connect to it. Otherwise start the browser: `open -g -n -a Chromium --args --user-data-dir=<profile> --remote-debugging-port=0 --load-extension=<profile>/bitwarden`.
 - Stay in the background: open tabs with `Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or `Target.activateTarget`. Keep the CDP session open with `Emulation.setFocusEmulationEnabled({ enabled: true })`, or background animations stop.
-- Afterwards, close your tabs and stop your dev servers. Never delete the default profile or touch a browser that a service manages, such as T3's `chrome-headless-shell`.
+- Afterwards, close your tabs and stop your dev servers. Quit the project's browser once no other session has tabs in it, and keep the profile. Never touch a browser that a service manages, such as T3's `chrome-headless-shell`.
 
-Only when parallel sessions would conflict, start a separate profile with `open -g -n -a Chromium --args --user-data-dir=<profile> --remote-debugging-port=<free port>`. Before its first launch:
+To make a project's profile, before its first launch:
 
-- **Bitwarden**: copy `Local Extension Settings/<id>` and `Managed Extension Settings/<id>` from `~/Library/Application Support/Chromium/Default/` to the same paths in `<profile>/Default/`, and add `--load-extension=<newest version folder in Extensions/<id>>`. The id is `nngceckbapebfimnlniiiahkandclblb`.
-- **Colour**: write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to `<profile>/Default/Preferences`, in a colour no running profile uses.
-- **Owner tab**: launch with a `data:text/html` page in that colour, titled with the issue number and showing the issue title, branch, and worktree path.
-
-When done, kill that browser with its `xvfb-run` wrapper and delete its profile folder. Do the same for any other separate profile with no client on its debug port.
+1. **Bitwarden**: copy the extension and its data from Mia's default profile, `~/Library/Application Support/Chromium/Default`. The id is `nngceckbapebfimnlniiiahkandclblb`.
+   - The newest version folder in `Extensions/<id>` becomes `<profile>/bitwarden`.
+   - `Local Extension Settings/<id>` and `Managed Extension Settings/<id>` go to the same paths in `<profile>/Default/`.
+2. **Colour**: write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to `<profile>/Default/Preferences`, in a colour no other project uses, so Mia can tell the windows apart.
 
 ## Code quality
 
