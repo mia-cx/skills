@@ -12,7 +12,7 @@ Part of [gtm](../gtm/SKILL.md): it requires its copy sheet (`.gtm/copy.md`), and
 
 ## 1. Send scouts
 
-Launch three scouts in one turn as T3 `delegate_task` children: model `claude-sonnet-5-5`, `{ "effort": "high" }`, on a `claudeAgent` instance that `orchestrator_capabilities` reports can run child tasks. Sonnet suits reading many fresh pages.
+Launch three scouts in one turn as T3 `delegate_task` children: the newest sonnet, `{ "effort": "high" }`, on a `claudeAgent` instance that `orchestrator_capabilities` reports can run child tasks. Sonnet suits reading many fresh pages.
 
 | Scout | Direction |
 | --- | --- |

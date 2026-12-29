@@ -1,7 +1,7 @@
 ---
 name: codex-review
 description: >-
-  Get an independent code review from Codex (gpt-6.2-sol) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
+  Get an independent code review from Codex (sol) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ Use Codex as an independent reviewer when the user wants a second-pass review or
 
 1. Identify the review target and the command that reproduces it: `git diff` plus `git status` for uncommitted changes, `git diff <base>...HEAD` for a branch, `git show <sha>` for a commit, or specific files.
 2. Write the review prompt below, naming that command.
-3. Launch it with `delegate_task`:
+3. Search `orchestrator_capabilities` for `sol`. Launch the prompt with `delegate_task` on the newest release, using the `codex` driver's instance whose `canRunChildTask` is true:
 
 ```json
 {
@@ -21,14 +21,14 @@ Use Codex as an independent reviewer when the user wants a second-pass review or
   "title": "Codex review: <target>",
   "role": "review",
   "mode": "async",
-  "target": { "providerInstanceId": "codex", "model": "gpt-6.2-sol", "options": { "reasoningEffort": "high" } }
+  "target": { "providerInstanceId": "<codex instance>", "model": "<newest sol>", "options": { "reasoningEffort": "high" } }
 }
 ```
 
 4. End your turn; the completion notification wakes you. The report is the task's final `summary` (`task_status`). Check `git status` afterwards.
 5. Verify important claims against the code before presenting them.
 
-- Use `gpt-6-astra` only when the user asks for it.
+- Use astra only when the user asks for it.
 - Leave `isolation` unset so Codex reads the same checkout, uncommitted changes included.
 
 ## Review Prompt

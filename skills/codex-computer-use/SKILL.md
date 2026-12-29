@@ -22,7 +22,7 @@ Capability depends on where this runs — check before dispatching:
 
 1. Confirm the target is reachable: app running, URL or app name known, test credentials if the flow needs them.
 2. Create a temporary artifact directory: `ARTIFACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/codex-verify.XXXXXX")"`.
-3. Launch the verification prompt below with `delegate_task`:
+3. Search `orchestrator_capabilities` for `sol`. Launch the verification prompt below with `delegate_task` on the newest release, using the `codex` driver's instance whose `canRunChildTask` is true:
 
 ```json
 {
@@ -30,7 +30,7 @@ Capability depends on where this runs — check before dispatching:
   "title": "Codex verify: <flow>",
   "role": "test",
   "mode": "async",
-  "target": { "providerInstanceId": "codex", "model": "gpt-6.2-sol", "options": { "reasoningEffort": "medium" } }
+  "target": { "providerInstanceId": "<codex instance>", "model": "<newest sol>", "options": { "reasoningEffort": "medium" } }
 }
 ```
 
