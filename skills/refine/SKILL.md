@@ -7,10 +7,12 @@ description: Use when the user asks to create, edit, refine, slim, or audit a do
 
 Refining makes the next agent act better: find the decisions it would get wrong, change what it reads before each one, and try the same job again.
 
-Keep a **trial sheet** in a scratch file from step 2 on, and hand it back with the result. A step that leaves no trace gets skipped, and an empty cell shows it.
+Keep a **trial sheet** in a scratch file as you go, and hand it back with the result. A step that leaves no trace gets skipped, and an empty cell shows it.
 
-| Request | Passes if (yes/no) | Original | Without the document | Revision |
-| --- | --- | --- | --- | --- |
+| Request | Passes if (yes/no) | Original | Revision |
+| --- | --- | --- | --- |
+
+Below the table, list every rule you dropped, with its reason.
 
 ## 1. Recover the job
 
@@ -26,16 +28,16 @@ Read [agent-copy](../agent-copy/SKILL.md), the target, and the branch that fits:
 Then write three things at the top of the sheet:
 
 - **The job**, in one sentence: "Because of this document, an agent does X instead of Y."
-- **The scars.** Read `git log -p -n 5 -- <file>`. An odd or emphatic rule often records a real failure; note what it prevents.
-- **The contracts.** Search the repo for the target's name, path, and headings. List the exact strings others depend on, and every contradiction with a document it loads with or hands work to. Read only the sections it relies on. The document that owns the topic wins; when neither does, ask the user.
+- **The scars.** Read `git log --oneline -- <file>`, and open the commits that explain an odd or emphatic rule. It often records a real failure; note what it prevents.
+- **The contracts.** Search the repo for the target's name, path, and headings. List the exact strings others depend on, and every contradiction with a document it loads with or hands work to. Read only the sections it relies on. The document that owns the topic wins. When neither does, ask the user, or keep the stricter rule and report it when nobody can answer.
 
 ## 2. Try the original
 
 Fill in three rows before you draft: an ordinary request, one where a small change should change the action, and one that goes wrong halfway. Use a real failure when the user, the history, or an issue names one.
 
-Follow the document through each request as the agent that will use it, seeing only what that agent sees. Simulate the actions; don't carry them out. Record the first wrong turn: a guess, two actions that both fit, a wasted lookup, a dead end, an early stop. Then make the same decisions without the document. Where the outcome is the same, the instruction does nothing.
+Follow the document through each request as the agent that will use it. Simulate the actions; don't carry them out. You already know more than that agent, so quote the line that causes each action. An action with no line behind it is a guess. Record the first wrong turn: a guess, two actions that both fit, a wasted lookup, a dead end, an early stop.
 
-For a new document, the unaided try is the original.
+A new document has no original: record what you would do without it.
 
 ## 3. Rewrite around the wrong turns
 
@@ -44,7 +46,9 @@ For a new document, the unaided try is the original.
 - Following the text exactly still fails: change the procedure.
 - The cause is a tool or another document: finish this one and report the other.
 
-Draft from the job, applying agent-copy and the branch to every section. For a trigger or decision that failed a row, write two wordings and keep the one that rules out the wrong action with the least reading. A change of policy goes in the report as a proposal, not in the draft.
+Draft from the job, applying agent-copy and the branch to every section. For the wrong turn that was hardest to fix, write two wordings and keep the one that rules out the wrong action with the least reading.
+
+Settle wording that can be read two ways, and report which reading you chose. What the agent may do, must do, or must ask about is policy: leave it as it is and propose the change in the report.
 
 ## 4. Replay
 
@@ -57,4 +61,4 @@ A replay on paper is a prediction. When the user disputes it, or a skill keeps m
 1. Run `<this skill's directory>/scripts/check.py <file>...` for frontmatter, links, and size. Look up each command, flag, tool, and model name yourself.
 2. Read the result once, top to bottom, as someone who has only this document.
 3. Commit, unless the user asked to see it first. For an audit, change nothing and hand over the failing rows with replacement wording.
-4. Report the decisions that now go differently, the policy proposals, and the trial sheet. When nothing beat the original, keep it and say so.
+4. Report the decisions that now go differently, the readings you chose, the policy proposals, and the trial sheet. When nothing beat the original, keep it and say so.

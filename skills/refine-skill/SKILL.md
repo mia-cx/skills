@@ -16,7 +16,7 @@ The method for skills. Run it through the steps in [refine](../refine/SKILL.md);
 
 ## Rebuild it as an SOP
 
-Set the headings aside. Write down one successful run, from real inputs to the result, then turn that run into the procedure agent-copy describes under "Procedures". Run a second, different request through it, to catch details that belong only to the first.
+Set the headings aside. Write down one successful run, from real inputs to the result, then turn that run into the procedure agent-copy describes under "Procedures".
 
 - **Outcomes.** List everything a step or script can produce: success, failure, blocked, timed out, cancelled elsewhere. Each leads to a next step, the finish, or a person.
 - **Loops.** Run one more pass. What wakes it, what carries over, what ends it? When a check passed on version A and the work then produced B, B needs its own evidence.
