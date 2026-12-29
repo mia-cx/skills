@@ -4,9 +4,9 @@ description: Rewrite standing rules so the right one reaches the agent before it
 disable-model-invocation: true
 ---
 
-# Refine a rules file
+# Refine rule
 
-Invoked directly? Start with [refine](../refine/SKILL.md) and use this branch throughout.
+The method for always-loaded files. Run it through the steps in [refine](../refine/SKILL.md); start there when this skill is invoked on its own.
 
 Every line in an always-loaded file is paid for in every session, and competes for attention with the line that matters now. A rule earns its place by changing an action in enough sessions, or by preventing one costly mistake.
 

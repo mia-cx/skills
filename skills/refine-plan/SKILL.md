@@ -4,9 +4,9 @@ description: Rebuild a plan, PRD, or handoff so an agent that missed the convers
 disable-model-invocation: true
 ---
 
-# Refine a plan
+# Refine plan
 
-Invoked directly? Start with [refine](../refine/SKILL.md) and use this branch throughout.
+The method for plans. Run it through the steps in [refine](../refine/SKILL.md); start there when this skill is invoked on its own.
 
 The executor has the repo and this plan. It has none of the conversation, the dead ends, or the agreements behind it.
 

@@ -54,10 +54,10 @@ Written for my ADHD brain.
   - **[ui-a11y](skills/ui-a11y/SKILL.md)** the interaction contract of every control.
   - **[expressive-web](skills/expressive-web/SKILL.md)** scroll, spatial, and GPU experiences for marketing pages.
   - **[ui-review](skills/ui-review/SKILL.md)** render it, look at it, use it.
-- **[refine](skills/refine/SKILL.md)** audit and slim any document an agent consumes.
+- **[refine](skills/refine/SKILL.md)** rework any document an agent reads, and prove the next agent does better.
   - **[refine-plan](skills/refine-plan/SKILL.md)** sharpen a plan or handoff before another agent executes it.
-  - **[refine-rule](skills/refine-rule/SKILL.md)** slim always-loaded rules: AGENTS.md, CLAUDE.md, Cursor rules.
-  - **[refine-skill](skills/refine-skill/SKILL.md)** slim a SKILL.md: ownership, invocation mode, description, body.
+  - **[refine-rule](skills/refine-rule/SKILL.md)** get the right standing rule to the agent before it acts.
+  - **[refine-skill](skills/refine-skill/SKILL.md)** turn a skill into a procedure an agent can follow cold.
 - **[agent-copy](skills/agent-copy/SKILL.md)** write copy for agents, not humans.
 - **[seo](skills/seo/SKILL.md)** diagnose search visibility and route to the job.
   - **[seo-technical](skills/seo-technical/SKILL.md)** crawling and indexing, checked with `inspect.mjs`.

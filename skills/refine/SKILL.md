@@ -1,59 +1,60 @@
 ---
 name: refine
-description: Use when the user asks to create, edit, refine, slim, or audit a skill, agent rules, a memory file, or a plan for another agent.
+description: Use when the user asks to create, edit, refine, slim, or audit a document that agents read, like a skill, a memory or rules file, or a plan.
 ---
 
 # Refine
 
-Refining means making the next agent act better. Find the decisions it would get wrong, change what it reads before each one, then try the same job again. Shorter text is a side effect, not the goal.
+Refining makes the next agent act better: find the decisions it would get wrong, change what it reads before each one, and try the same job again.
 
-Read [agent-copy](../agent-copy/SKILL.md) and the one branch that fits, then run the steps below once. If a branch sent you here, keep that branch.
+Keep a **trial sheet** in a scratch file from step 2 on, and hand it back with the result. A step that leaves no trace gets skipped, and an empty cell shows it.
 
-| Target | Branch |
-| --- | --- |
-| Skill | [refine-skill](../refine-skill/SKILL.md) |
-| Always-loaded or scoped rules, memory files | [refine-rule](../refine-rule/SKILL.md) |
-| Plan, PRD, or handoff | [refine-plan](../refine-plan/SKILL.md) |
-| Other text an agent follows | The steps below, with agent-copy |
+| Request | Passes if (yes/no) | Original | Without the document | Revision |
+| --- | --- | --- | --- | --- |
 
 ## 1. Recover the job
 
-Read the request, the whole target, and everything that loads alongside it. Then find out:
+Read [agent-copy](../agent-copy/SKILL.md), the target, and the branch that fits:
 
-- **What it is for.** Work backwards from success: what must be true at the end, which decisions make that true, and what must the reader know before each one? Write it as one sentence: "Because of this document, an agent does X instead of Y."
-- **Why it says what it says.** Read its history (`git log -p -n 5 -- <file>`). An odd or emphatic rule is often the scar of a real failure. Learn what it prevents before you touch it.
-- **Who depends on it.** Search for its name, path, and headings, and trace any build that copies it. List the exact strings others rely on: cited headings, markers, templates.
-- **What contradicts it.** Settle conflicts by scope and instruction priority. If two policies still conflict, keep the existing limits, ask the owner about that choice, and carry on with the rest.
+| Target | Branch |
+| --- | --- |
+| `SKILL.md` (any harness) | [refine-skill](../refine-skill/SKILL.md) |
+| AGENTS.md, CLAUDE.md, Cursor rules, anything always-loaded | [refine-rule](../refine-rule/SKILL.md) |
+| Plans, PRDs, handoffs, documents another agent executes | [refine-plan](../refine-plan/SKILL.md) |
+| Anything else an agent reads | agent-copy alone |
+
+Then write three things at the top of the sheet:
+
+- **The job**, in one sentence: "Because of this document, an agent does X instead of Y."
+- **The scars.** Read `git log -p -n 5 -- <file>`. An odd or emphatic rule often records a real failure; note what it prevents.
+- **The contracts.** Search the repo for the target's name, path, and headings. List the exact strings others depend on, and every contradiction with a document it loads with or hands work to. Read only the sections it relies on. The document that owns the topic wins; when neither does, ask the user.
 
 ## 2. Try the original
 
-Pick two requests with the branch: an ordinary one, and one where a small change should change what the agent does. Prefer a real correction, a failing test, or a past run over an invented case. Write a yes/no check for each before you draft anything.
+Fill in three rows before you draft: an ordinary request, one where a small change should change the action, and one that goes wrong halfway. Use a real failure when the user, the history, or an issue names one.
 
-Walk each request through the document as the agent that will follow it, holding only what that agent would see. Simulate the actions; don't carry them out. At each step name the next action and what in the text triggered it. Follow links only where the text says to. Mark every guess, competing action, wasted lookup, dead end, and early stop.
+Follow the document through each request as the agent that will use it, seeing only what that agent sees. Simulate the actions; don't carry them out. Record the first wrong turn: a guess, two actions that both fit, a wasted lookup, a dead end, an early stop. Then make the same decisions without the document. Where the outcome is the same, the instruction does nothing.
 
-Then take the same decisions without the document. Where the result is the same, the instruction does nothing. For a new document, this unaided attempt is the baseline.
+For a new document, the unaided try is the original.
 
-## 3. Rewrite around the decisions
+## 3. Rewrite around the wrong turns
 
-Treat the first wrong turn, not its symptoms:
-
-- The reader never reaches the right paragraph: fix the trigger or the pointer.
+- The agent never reaches the right line: fix the trigger or pointer.
 - Two actions fit: supply the fact that decides.
 - Following the text exactly still fails: change the procedure.
-- The cause is a broken tool or another file: finish this document and report the rest.
+- The cause is a tool or another document: finish this one and report the other.
 
-Draft from the job you recovered instead of patching the old structure. Where the wording could go two ways, write both, run them against your hardest case, and keep the one that rules out the wrong action earliest with the least reading.
+Draft from the job, applying agent-copy and the branch to every section. For a trigger or decision that failed a row, write two wordings and keep the one that rules out the wrong action with the least reading. A change of policy goes in the report as a proposal, not in the draft.
 
-Then compare old and new both ways. Every obligation, exception, permission, and exact string from the original takes effect somewhere, or has a reason to be gone. Every addition names the failure it prevents. A change of policy is the owner's to make: propose it.
+## 4. Replay
 
-## 4. Prove the change
+Run every row against the revision, then add a row that changes one more fact, to catch a rewrite that only fits your examples. Rewrite until every row passes. Each addition has a row that needs it. Each rule, exception, and exact string from the original still takes effect, or has its reason for going on the sheet.
 
-Replay the same requests, then change one more fact to catch a rewrite that only fits your examples. Compare the actions, the results, and how much had to load. Fix the first wrong turn that remains and replay everything. Keep only changes that improve a result, or save work without losing required behaviour.
+A replay on paper is a prediction. When the user disputes it, or a skill keeps misfiring, run the versions for real through [history-evals](../history-evals/SKILL.md), steps 2 and 3.
 
-A walkthrough only predicts behaviour. When a result is disputed or a skill triggers unreliably, run it: fresh isolated runs, same model and prompt, only the document changed, repeated, with passes counted per version. For failures that recur across sessions, use [history-evals](../history-evals/SKILL.md).
+## 5. Check and hand back
 
-Check what nothing else checks: every link and path from where the reader will use it, the frontmatter as YAML, and each command, flag, tool, and model name against its source or current help. Flag what you couldn't verify.
-
-## 5. Hand back
-
-Commit the revision, unless the user asked to see it first. For an audit, change nothing and hand over the failing cases with replacement wording. Report the decisions that now go differently, with one concrete before and after, how you tested them, and what is left for the owner. If nothing beat the original, keep it and say so.
+1. Run `<this skill's directory>/scripts/check.py <file>...` for frontmatter, links, and size. Look up each command, flag, tool, and model name yourself.
+2. Read the result once, top to bottom, as someone who has only this document.
+3. Commit, unless the user asked to see it first. For an audit, change nothing and hand over the failing rows with replacement wording.
+4. Report the decisions that now go differently, the policy proposals, and the trial sheet. When nothing beat the original, keep it and say so.

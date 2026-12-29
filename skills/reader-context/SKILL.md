@@ -43,12 +43,4 @@ Write for someone who has never seen earlier versions or the editing conversatio
 
 ## Briefing a subagent
 
-A subagent starts with nothing but its prompt. Every discovery you already made, it repeats at full cost, and it may get it wrong. Hand over what you know:
-
-- The goal and why it matters, so it can make judgment calls.
-- Exact paths and line numbers you found, and what they contain.
-- What you ruled out and why, so it does not retry it.
-- The constraints that bind the work: branch, file ownership, the commands that build and test.
-- Acceptance criteria, and the shape of the report you want back.
-
-For a review or a second opinion, give the code and the question, and keep your own conclusion out of the brief: a reader handed your hypothesis tends to confirm it.
+It has nothing but its prompt. Before you write one, read "Subagent briefs" in [agent-copy](../agent-copy/SKILL.md).
