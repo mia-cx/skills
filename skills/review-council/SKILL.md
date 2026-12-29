@@ -1,9 +1,9 @@
 ---
 name: review-council
 description: >-
-  Use when the user asks for a council or a review council: Claude and Codex
-  review the same pull request head in parallel, you fix what is real, and the
-  council reconvenes until a round comes back clean.
+  Use when the user asks for a council or a review council: Claude, Codex,
+  and Gemini review the same pull request head in parallel, you fix what is
+  real, and the council reconvenes until a round comes back clean.
 ---
 
 # Review council
@@ -17,7 +17,8 @@ Run [review-relay](../review-relay/SKILL.md) with the changes below. Its project
 | Member | Driver | Tier | `options` |
 | --- | --- | --- | --- |
 | Claude | `claudeAgent` | opus | `{ "effort": "high" }` |
-| Codex | `codex` | sol | `{ "reasoningEffort": "high" }` |
+| Codex | `codex` | astra | `{ "reasoningEffort": "high" }` |
+| Gemini | `antigravity` | neon | `{ "thought_level": "high" }` |
 
 Resolve each driver's instance from `orchestrator_capabilities` as review-relay's lineup does, and run the newest release of each tier it offers, per review-relay's "Models". Every member sits in every round, the host's own provider included: a round's opinions are independent, so no member goes first. If a member's provider cannot run a child task, report that instead of substituting another model.
 
@@ -25,7 +26,7 @@ Resolve each driver's instance from `orchestrator_capabilities` as review-relay'
 
 1. **Convene.** Launch every member in one turn against the same head SHA, each with the same filled task from review-relay's "Launching a leg" and its own `clientRequestId` (`council-<pr>-r<round>-<member>`). Record each `taskId`, then end your turn.
 2. **Wait for the whole council.** One completion notification wakes you per member. Read each finished report as it arrives, but change no code until every member of the round has reported or failed. A failed member is relaunched on the same head; its round is not complete without it.
-3. **Verify the union.** Dedupe findings across members before checking them: two members citing the same failure mode is one finding, attributed to both. Then verify, publish, fix, and push exactly as review-relay's leg steps 3–7.
+3. **Verify the union.** Dedupe findings across members before checking them: several members citing the same failure mode is one finding, attributed to each. Then verify, publish, fix, and push exactly as review-relay's leg steps 3–7.
 4. **Reconvene** on the new head with the ledger's updated findings, or stop.
 
 ## Budget and scope
@@ -50,7 +51,8 @@ Rounds: 2
 | Member | Round 1 | Round 2 |
 | --- | --- | --- |
 | <exact opus release> | 7/10 | 9/10 |
-| <exact sol release> | 6/10 | 9/10 |
+| <exact astra release> | 6/10 | 9/10 |
+| <exact neon release> | 7/10 | 8/10 |
 ```
 
 A member that gave no score gets `no score`. Update the table after every round, so the PR always shows where the council stands.

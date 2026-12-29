@@ -36,12 +36,13 @@ Reviewing beyond the diff is the most common way one leg turns into an unbounded
 
 One reviewer per leg, from one provider, covering correctness, security, and coverage at once. Fix before every handoff; a fresh pair of eyes on fresh code is the point.
 
-At loop start, call `orchestrator_capabilities` once. For each driver kind (`claudeAgent`, `codex`, `cursor`), use the provider instance whose `canRunChildTask` is true. The host is the agent running this skill; its driver is the `driverKind` of `inheritedProviderInstanceId`.
+At loop start, call `orchestrator_capabilities` once. For each driver kind (`claudeAgent`, `codex`, `antigravity`, `cursor`), use the provider instance whose `canRunChildTask` is true. The host is the agent running this skill; its driver is the `driverKind` of `inheritedProviderInstanceId`.
 
 | Host driver | Lineup |
 | --- | --- |
-| `codex` | claude → codex |
-| anything else | codex → claude |
+| `claudeAgent` | codex → gemini → claude |
+| `codex` | claude → gemini → codex |
+| anything else | codex → claude → gemini |
 
 The lap repeats until the stop condition or the budget ends it. The host's own provider never runs the first leg, so the first opinion on the diff comes from outside the agent that wrote it.
 
@@ -60,10 +61,11 @@ Every leg runs at high reasoning effort on its provider's tier below. The relay'
 | Leg | Driver | Tier | `options` |
 | --- | --- | --- | --- |
 | claude | `claudeAgent` | opus | `{ "effort": "high" }` |
-| codex | `codex` | sol | `{ "reasoningEffort": "high" }` |
+| codex | `codex` | astra | `{ "reasoningEffort": "high" }` |
+| gemini | `antigravity` | neon | `{ "thought_level": "high" }` |
 | cursor | `cursor` | `default` (Auto) | none |
 
-Before the first leg, search `orchestrator_capabilities` for each tier and launch the newest release the provider offers. Sol reviews better than astra in most cases and costs far less; use astra only when the user asks for it. Fable drains usage limits about twice as fast, so it runs only on explicit request. On a UI-heavy diff the claude leg carries taste coverage; say so in the report rather than swapping the codex leg to a Claude model.
+Before the first leg, search `orchestrator_capabilities` for each tier and launch the newest release on that driver's own instance; other instances list the same models, and a leg never runs through them. Fable drains usage limits about twice as fast, so it runs only on explicit request. On a UI-heavy diff the claude leg carries taste coverage; say so in the report rather than swapping another leg to a Claude model.
 
 ## Budget
 
@@ -146,7 +148,7 @@ Paste the findings; never pass the ledger's path. You append to the ledger while
   "role": "review",
   "mode": "async",
   "clientRequestId": "relay-<pr>-leg-3",
-  "target": { "providerInstanceId": "<codex instance>", "model": "<newest sol>", "options": { "reasoningEffort": "high" } }
+  "target": { "providerInstanceId": "<codex instance>", "model": "<newest astra>", "options": { "reasoningEffort": "high" } }
 }
 ```
 

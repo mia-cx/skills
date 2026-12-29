@@ -1,7 +1,7 @@
 ---
 name: codex-review
 description: >-
-  Get an independent code review from Codex (sol) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
+  Get an independent code review from Codex (astra) through T3's delegate_task — uncommitted changes, a branch diff, a commit, or a specific implementation.
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ Use Codex as an independent reviewer when the user wants a second-pass review or
 
 1. Identify the review target and the command that reproduces it: `git diff` plus `git status` for uncommitted changes, `git diff <base>...HEAD` for a branch, `git show <sha>` for a commit, or specific files.
 2. Write the review prompt below, naming that command.
-3. Search `orchestrator_capabilities` for `sol`. Launch the prompt with `delegate_task` on the newest release, using the `codex` driver's instance whose `canRunChildTask` is true:
+3. Search `orchestrator_capabilities` for `astra`. Launch the prompt with `delegate_task` on the newest release, using the `codex` driver's instance whose `canRunChildTask` is true:
 
 ```json
 {
@@ -21,14 +21,13 @@ Use Codex as an independent reviewer when the user wants a second-pass review or
   "title": "Codex review: <target>",
   "role": "review",
   "mode": "async",
-  "target": { "providerInstanceId": "<codex instance>", "model": "<newest sol>", "options": { "reasoningEffort": "high" } }
+  "target": { "providerInstanceId": "<codex instance>", "model": "<newest astra>", "options": { "reasoningEffort": "high" } }
 }
 ```
 
 4. End your turn; the completion notification wakes you. The report is the task's final `summary` (`task_status`). Check `git status` afterwards.
 5. Verify important claims against the code before presenting them.
 
-- Use astra only when the user asks for it.
 - Leave `isolation` unset so Codex reads the same checkout, uncommitted changes included.
 
 ## Review Prompt
@@ -49,7 +48,7 @@ Prioritize findings over summary. For each finding include:
 Do not edit files, invoke skills, or delegate. If there are no substantive findings, say so and name what you inspected. List any changed behaviour that nothing proves separately, as advisory.
 ```
 
-Keep "Do not edit files": the child has write access to the shared checkout, and sol is eager to start fixing what it reviews.
+Keep "Do not edit files": the child has write access to the shared checkout, and a reviewer may start fixing what it finds.
 
 Add task-specific context when useful: requirements, risky areas, expected behavior, relevant tests, or files you are unsure about.
 
