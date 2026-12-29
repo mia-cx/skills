@@ -57,7 +57,7 @@ Written for my ADHD brain.
 - **[refine](skills/refine/SKILL.md)** audit and slim any document an agent consumes.
   - **[refine-plan](skills/refine-plan/SKILL.md)** sharpen a plan or handoff before another agent executes it.
   - **[refine-rule](skills/refine-rule/SKILL.md)** slim always-loaded rules: AGENTS.md, CLAUDE.md, Cursor rules.
-  - **[refine-skill](skills/refine-skill/SKILL.md)** slim a SKILL.md: invocation mode, description, body, references.
+  - **[refine-skill](skills/refine-skill/SKILL.md)** slim a SKILL.md: ownership, invocation mode, description, body.
 - **[agent-copy](skills/agent-copy/SKILL.md)** write copy for agents, not humans.
 - **[seo](skills/seo/SKILL.md)** diagnose search visibility and route to the job.
   - **[seo-technical](skills/seo-technical/SKILL.md)** crawling and indexing, checked with `inspect.mjs`.
