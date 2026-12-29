@@ -12,7 +12,7 @@ The method for skills. Run it through the steps in [refine](../refine/SKILL.md);
 
 - **Owner.** A skill listed in the repo's `skills-lock.json` is restored from upstream, which overwrites local edits. Ask the user whether to take ownership before you change one.
 - **Invocation mode**, against agent-copy's "Skill mechanics". The wrong mode invalidates how the description should read.
-- **Trigger**, for a model-invoked skill. Add three requests that should fire it and the two nearest misses to the trial sheet, and judge them from the visible descriptions alone. The template is `Use when the user asks to …`, in words the user has used. When the wrong skill wins, fix the description. When the right one wins and the work goes wrong, fix the procedure.
+- **Trigger**, for a model-invoked skill. Add three requests that should fire it and the two nearest misses to the trial sheet, and judge them from the visible descriptions alone. When the wrong skill wins, fix the description. When the right one wins and the work goes wrong, fix the procedure.
 
 ## Rebuild it as an SOP
 
