@@ -97,6 +97,9 @@ Written for my ADHD brain.
 - **[win-hunt](skills/win-hunt/SKILL.md)** hunt for the hidden 10x performance win, and don't settle for the first few.
 - **[cut-costs](skills/cut-costs/SKILL.md)** find what costs money or makes users wait, ship the fixes one small PR at a time.
 - **[history-evals](skills/history-evals/SKILL.md)** turn the mistakes your agents keep making into an eval, then fix the setup until it passes.
+- **[test-browser](skills/test-browser/SKILL.md)** one Chromium per project for agents to test in, with Bitwarden, while you keep your own browser.
+- **[ai-disclosure](skills/ai-disclosure/SKILL.md)** add the [0rwx](https://0rwx.com) badge and disclosure to a repo.
+- **[root-domain](skills/root-domain/SKILL.md)** a Cloudflare Worker on a root domain, with www redirecting to it.
 
 ## Inspirations
 

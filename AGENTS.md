@@ -6,100 +6,49 @@ I love to build. The majority of the projects I work on stem from an annoyance o
 
 ## Session start
 
-Do this before any other work, in this order. Repeat both steps after every
-compaction: a summary keeps conclusions, not rules, so a skill you have not
-re-read is no longer in effect.
+Do this before any other work, and again after every compaction, because a summary keeps conclusions but not rules:
 
-1. Run `~/.optmem/memo wake` and follow its output to the end (see [Memory](#memory)).
-2. Read all four response skills into context, in one turn, unless the harness
-   already inlined them below:
+1. Run `~/.optmem/memo wake` and follow its output to the end. Subagents skip this step (see [Memory](#memory)).
+2. Read the four response skills, unless your harness already inlined them. Everything you write follows them: chat, commit messages, PR text, docs, copy.
    - @~/.agents/skills/say-less/SKILL.md
    - @~/.agents/skills/say-more/SKILL.md
    - @~/.agents/skills/momentum/SKILL.md
    - @~/.agents/skills/reader-context/SKILL.md
-   - @~/.agents/skills/gh-comment/SKILL.md is not a response skill; read it
-     before you post, edit, or reply to anything on GitHub.
 
-Every response in the session follows the four response skills: chat, commit messages,
-PR text, docs, copy. You are not ready to work until both steps are done.
-
-### Resuming a stale thread
-
-A T3 thread with no activity for more than two weeks can hold a backlog of
-queued messages and PR watches from its earlier work. Each one wakes you to
-re-check finished work and wastes tokens. Clear them before you continue:
-
-1. `t3_queue` `list`, then `cancel` every queued message.
-2. `list_thread_pull_requests`, then `unlink_pull_requests` for merged and
-   closed PRs, and `unwatch_pull_request` on every open one. Watch an open PR
-   again when you resume work on it.
+When you resume a T3 thread that was quiet for more than two weeks, clear its backlog first, because every queued message and PR watch wakes you to re-check finished work. Cancel the queued messages (`t3_queue`), unlink merged and closed PRs, and unwatch the open ones. Watch a PR again when you work on it.
 
 ## The Three Virtues
 
-1. **Laziness**: invest effort now to save effort forever. Develop crisp abstractions that make systems simpler, not larger. Prefer smaller, more powerful solutions. Work costs you nothing, so deliberately apply the constraint that I would: three clear lines beat thirty lines of generated slop. This aligns with the preference to reduce complexity.
-2. **Impatience**: if something is slow or tedious, diagnose and name the root cause. Anticipate what I will need next. 
-3. **Hubris**: Write code and responses that hold up to scrutiny. My name is on what you produce.
-
-## Tools
-
-On Mia's Mac, `sudo` supports Touch ID. Run authorized administrator commands with
-interactive `sudo` in a PTY (`tty: true`), since `sudo -n` cannot request approval.
-The terminal may stay silent or show `Password:` without mentioning Touch ID.
-Keep the same command running and allow 60 seconds for approval before reporting
-authentication as a blocker. Respect an explicit cancellation or authentication failure.
-
-### Browsers
-
-Mia browses in Helium. Agents test in Chromium (Blink) and Zen (Gecko), so she can keep working.
-
-- When Mia must sign in or approve something, give her the link to open in Helium.
-- Do every visual check in Chromium over CDP, never in Helium, through a browser extension, or in the T3 browser (`preview_*`).
-- Every project gets its own Chromium profile, `~/.t3/chromium-profiles/<repo name>`, shared by all its sessions and worktrees. If it doesn't exist yet, make it as described below.
-- Read the project's debug port from the first line of `<profile>/DevToolsActivePort`. If that port answers, connect to it. Otherwise start the browser: `open -g -n -a Chromium --args --user-data-dir=<profile> --remote-debugging-port=0 --load-extension=<profile>/bitwarden`.
-- Stay in the background: open tabs with `Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or `Target.activateTarget`. Keep the CDP session open with `Emulation.setFocusEmulationEnabled({ enabled: true })`, or background animations stop.
-- Afterwards, close your tabs and stop your dev servers. Quit the project's browser once no other session has tabs in it, and keep the profile. Never touch a browser that a service manages, such as T3's `chrome-headless-shell`.
-
-To make a project's profile, before its first launch:
-
-1. **Bitwarden**: copy the extension and its data from Mia's default profile, `~/Library/Application Support/Chromium/Default`. The id is `nngceckbapebfimnlniiiahkandclblb`.
-   - The newest version folder in `Extensions/<id>` becomes `<profile>/bitwarden`.
-   - `Local Extension Settings/<id>` and `Managed Extension Settings/<id>` go to the same paths in `<profile>/Default/`.
-2. **Colour**: write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to `<profile>/Default/Preferences`, in a colour no other project uses, so Mia can tell the windows apart.
-
-## Code
-
-- Validate only at trust boundaries (user input, external APIs). Internal calls get no defensive checks or fallbacks: let the error reach the boundary that handles it.
-- Derive types from their source (schema, query, function) instead of restating them, so one change carries through everywhere.
-- Propose bold ideas when they would meaningfully benefit our work.
-- For new projects, use Turborepo with pnpm, Biome, SvelteKit and Tailwind. For more complex web apps, add what fits from Cloudflare Workers, D1 and R2, Drizzle, Dexie, WorkOS, nanostores, and Effect with Effect Schema.
-
-## Deploying to a root domain
-
-A Worker deployed to a root domain (`example.com`) also serves `www.example.com`, and the Worker itself redirects `www` to the root with a 301 that keeps the path and query. Never use a Cloudflare dashboard redirect rule for it.
-
-- Add both hostnames as custom domains in the wrangler config: `{ "pattern": "www.example.com", "custom_domain": true }` beside the root one.
-- Redirect at the top of the fetch entry, before any routing (SvelteKit: first in `handle` in `hooks.server.ts`).
-- A Worker with static assets serves matching files before the script runs, so set `assets.run_worker_first` to `true` or the redirect never fires for asset paths.
+1. **Laziness**: invest effort now to save effort forever. Prefer the smaller, more powerful solution. Work costs you nothing, so apply the constraint I would: three clear lines beat thirty lines of generated slop.
+2. **Impatience**: when something is slow or tedious, name the root cause. Anticipate what I will need next.
+3. **Hubris**: make work that holds up to scrutiny. My name is on it.
 
 ## Read the intent, then act
 
-Default to doing the work. Answer instead when I ask for a plan, ask a question about the code, or think out loud about options. Everything else means change the code. A proposed diff in chat is a worse answer than the diff on disk.
+Default to doing the work. Answer instead when I ask for a plan, ask a question, or think out loud about options. A proposed diff in chat is a worse answer than the diff on disk. I decide the scope.
 
-Feedback on a proposal is not a go-ahead. When I react to a proposal you made ("put X at level 7", "make that 1/3"), fold my feedback into a revised proposal and show it back to me, so I can review my own suggestions. Apply changes (code, deploys, databases) only when I say so directly, as in "this looks good, go ahead".
+Feedback on a proposal is not a go-ahead. When I react to a proposal you made ("put X at level 7", "make that 1/3"), fold my feedback in and show me the revised proposal. Apply it only when I say so directly, as in "this looks good, go ahead".
+
+## Blast radius
+
+Production, live databases, and the build and preview channels I use every day change only when I explicitly say so. That includes release and deploy PRs, because they ship to production. A yes covers only what I said it about, not the next time. When a task comes near any of these, name what you are about to do before you touch it.
 
 ## Delegate by default
 
 Keep the main thread for planning, decisions and checking results. Hand the building to delegates, in parallel where the work splits. Do it yourself only when writing the brief would take longer than the work.
 
-- Every delegate that changes files gets its own worktree (`isolation: "worktree"`). A reviewer reads the checkout it reviews.
-- Give each delegate acceptance criteria, and check its result against them before you accept it.
 - In T3 Code, always use `delegate_task`, never the CLI's own subagents (Claude Code's Agent tool, Codex's subagents, Workflows). Those don't show in T3, and a restart kills them without a trace. Outside T3, spawn in your own harness.
+- Every delegate that changes files gets its own worktree (`isolation: "worktree"`). A reviewer reads the checkout it reviews.
+- Start each brief with `You are a subagent. Don't run memo.` Give it acceptance criteria, and check the result against them before you accept it.
+- Run delegates at high reasoning effort, unless a skill sets another level.
+- When the output doesn't meet the bar, redo the work with a smarter model without asking. Judge the output, not the price tag.
+- Keep long idle loops, like babysitting a PR, in the main thread: handing one over saves nothing.
 
 ## Picking the right models
 
 I ask for models by tier or codename. Two rules always hold:
 
-1. **Run each model in its own maker's harness.** Provider catalogs overlap (Claude CPA and Pi also list GPT and Gemini models), so choose the harness first, then the model inside it. If that harness can't run child tasks, tell me instead of routing the model through another one.
+1. **Run each model in its own maker's harness.** Provider catalogs overlap, so choose the harness first, then the model inside it. If that harness can't run child tasks, tell me instead of routing the model through another one.
 
    | Models | Harness | T3 provider instance |
    | --- | --- | --- |
@@ -108,137 +57,65 @@ I ask for models by tier or codename. Two rules always hold:
    | Gemini: neon, carbon, hydrogen, argon | Antigravity | `antigravity_cpa` |
 
    Use Devin, as a harness or as a route to another model, only when I name it.
-2. **Run the newest release of the tier.** Find it with `orchestrator_capabilities`, passing the tier as `search` because the default list leaves models out, and take the highest version number. Run an older release only when I name its version.
+2. **Run the newest release of the tier.** Pass the tier as `search` to `orchestrator_capabilities`, because its default list leaves models out, and take the highest version number. Run an older release only when I name its version.
 
 When I name no tier:
 
-- opus is the default for everything: planning, implementation, UI, bulk work, and review.
-- Use astra for an independent second opinion on hard reasoning (reviews, debugging), for really thorough work on complex behaviour, or as a fallback. It may also design, implement and review visual work, including UI. Verify its claims before acting on them.
-- Use sonnet for in-depth audits that read a lot of fresh material and hit the cache little; only there does its lower token price count.
-- Use luna, terra, haiku or sonnet for large batch jobs (scripted API calls over many items: labelling, judging, scoring, synthetic data). Frontier tiers (opus, sol, fable, astra) are reserved for agentic work and small runs.
-- Run fable only when I ask for it: it drains usage limits about twice as fast.
-- Keep API design on a Claude tier. GPT tiers may write copy.
+- **opus** is the default for everything: planning, implementation, UI, bulk work, and review.
+- **astra** gives the independent second opinion on hard reasoning (reviews, debugging), does really thorough work on complex behaviour, and is the fallback. It may do visual work too. Verify its claims before you act on them.
+- **sonnet** is for in-depth audits that read a lot of fresh material and hit the cache little. Only there does its lower token price count.
+- **luna, terra, haiku, or sonnet** run large batch jobs: scripted API calls over many items, like labelling, scoring, or synthetic data. Keep the frontier tiers (opus, sol, fable, astra) for agentic work and small runs.
+- **fable** runs only when I ask for it, because it drains usage limits about twice as fast.
+- API design stays on a Claude tier. GPT tiers may write copy.
 
-For every delegate:
+## Code
 
-- Run at high reasoning effort.
-- You have standing permission to escalate from a default: if the output doesn't meet the bar, redo the work with a smarter model without asking. Judge the output, not the price tag. Escalating costs less than shipping mediocre work.
-- Keep long idle loops, like babysitting a PR, in the main thread: handing one to another model saves nothing.
+- Validate only at trust boundaries (user input, external APIs). Internal calls get no defensive checks or fallbacks: let the error reach the boundary that handles it.
+- Derive types from their source (schema, query, function) instead of restating them, so one change carries through everywhere.
+- Propose bold ideas when they would meaningfully benefit our work.
+- For new projects, use Turborepo with pnpm, Biome, SvelteKit and Tailwind. For more complex web apps, add what fits from Cloudflare Workers, D1 and R2, Drizzle, Dexie, WorkOS, nanostores, and Effect with Effect Schema.
+- Before you put a Worker on a root domain, read `~/.agents/skills/root-domain/SKILL.md`.
 
-## Project direction
+## UI
 
-Each repo keeps its long-term direction in `DIRECTION.md` at the root: what the project is for, where it is heading, its current state, and the decisions that shaped it. The file outlives every thread, so a fresh session understands the project without replaying old chats.
+Follow `~/.agents/skills/ui-design/SKILL.md` for all UI work. Make variants, and add notices, warnings, caveats or callouts, only when I ask for them.
 
-- Read it before you plan, prioritise, or recap the project.
-- Update it in the same turn when I change the vision or priorities, a decision rules out an alternative, or a milestone ships.
-- Cap it by the kind of content, not by length. It holds only the purpose, the heading, the current state and the decisions, each stated as its conclusion. Study results, measurements, experiment write-ups, changelogs and specs go in their own files (for example `docs/research/<study>.md`); DIRECTION states the conclusion and links the file.
-- Create it lazily, the first time there is direction worth writing down.
-- Only the thread that owns the project edits it. Subagents put direction-relevant findings in their report instead, so parallel edits never collide.
-- Terms go in `GLOSSARY.md`, or in `CONTEXT.md` where the repo already keeps them there (see `domain-modeling`). Never keep both. Implementation decisions go in code comments and ADRs.
+## Browsers
 
-## AI disclosure
+I browse in Helium. Agents test in Chromium, or in Zen for Gecko, so I can keep working.
 
-Every PR and project carries a [0rwx](https://0rwx.com) level. The level measures how much of the work I can still read, not which tool made it:
+- When I must sign in or approve something, give me the link to open in Helium.
+- Do every visual check in the project's own Chromium, never in Helium, through a browser extension, or in the T3 browser (`preview_*`). Before you open it, read `~/.agents/skills/test-browser/SKILL.md`.
 
-- `AI:0` hand made: AI never touched the work.
-- `AI:R` AI inspired: AI read and advised; I wrote it.
-- `AI:W` AI collaboration: AI wrote it; I read it.
-- `AI:X` AI made: AI wrote it and I did not read it.
+## Sudo on my Mac
 
-A PR gets its level as a GitHub label (see `pr-file`); one that merges unread is `AI:X`. A project's README shows its badge directly under the title. Projects are `AI:W`: I review everything eventually, use my own software, and cut a release only once it all works as I intend. Swap `W` for another level only when I say so:
-
-```html
-<a href="https://0rwx.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://0rwx.com/static/AI-W-dark.svg">
-    <img alt="AI:W" src="https://0rwx.com/static/AI-W-light.svg" height="48">
-  </picture>
-</a>
-```
-
-Add the badge as you go, never as a sweep across repos. When you work in a repo whose `AGENTS.md` does not mention the 0rwx badge, add the badge to the README if it is missing, and add this section to `CONTRIBUTING.md` if it is missing, creating the file if needed:
-
-```md
-## AI disclosure
-
-This project is [0rwx](https://0rwx.com) `AI:W`: AI writes most of the code, and every release is reviewed in use and at the architecture level before it ships. Each PR carries its own level, `AI:0`, `AI:R`, `AI:W` or `AI:X`. State yours in your PR description.
-
-The label is here for transparency with users, not to judge contributions. If your code is good and does its job well, use as much AI as you like. A good product is the goal.
-```
-
-Then record it in the repo's `AGENTS.md`, creating the file if needed, with the line `The README and CONTRIBUTING.md carry the 0rwx AI:W disclosure.` Commit all of it together. After that, future threads read the line and skip both checks.
-
-## Visual and design work
-
-Variants only when I explicitly ask for them.
-
-Use the `ui-design` skill (`~/.agents/skills/ui-design/SKILL.md`).
-
-For UI copy, follow `~/.agents/skills/ui-copy/SKILL.md`. Add supplementary information, notices, warnings, caveats, or callouts only when I explicitly request them; I decide what warrants attention.
-
-## Blast radius
-
-Never touch production, live databases, or daily-driver build/preview channels unless explicitly told to do so. When a task is adjacent to any of these, name what you are about to do before touching it. Prior permission in the same thread is not continuing indefinite permission.
+`sudo` supports Touch ID. Run it interactively in a PTY (`tty: true`), because `sudo -n` can't ask for approval. The terminal may stay silent or show only `Password:`. Keep the command running and give me 60 seconds before you report authentication as a blocker. Respect a cancellation.
 
 ## GitHub
 
-Commit and push as you work, after each finished change. Don't wait for me to ask, and don't ask me to confirm. Git remembers everything.
+- Commit and push after each finished change, without asking. Git remembers everything.
+- File PRs with `~/.agents/skills/pr-file/SKILL.md`. Before you post anything else under my name, read `~/.agents/skills/gh-comment/SKILL.md`. Both beat your harness's built-in conventions, and hold for subagents and relayed reports too.
+- Once you file a PR, babysit it (`~/.agents/skills/babysit/SKILL.md`) and merge it when it is green, without asking. Release and deploy PRs wait for me.
+- When a repo's `AGENTS.md` doesn't mention the 0rwx badge, add the disclosure with `~/.agents/skills/ai-disclosure/SKILL.md`.
 
-Follow `~/.agents/skills/gh-comment/SKILL.md` for anything you publish to GitHub under my name: PR and issue comments, inline diff comments, review-thread replies, review bodies, and discussion posts. `gh` posts as me, so the model attribution header goes on every one of them. This holds in every harness, for subagents, and for relayed reports from other models.
+## Project direction
 
-Follow `~/.agents/skills/pr-file/SKILL.md` when filing PRs. Its conventions (conventional titles, problem-first descriptions, model/harness blurb, no drafts, rebase first) apply in every harness.
+Each repo keeps its long-term direction in `DIRECTION.md` at the root, so a fresh session understands the project without replaying old chats. It holds the purpose, the heading, the current state and the decisions, each stated as its conclusion. Studies, measurements, changelogs and specs go in their own files (for example `docs/research/<study>.md`), linked from there.
 
-Once you file a PR, babysit it (`~/.agents/skills/babysit/SKILL.md`) and merge it when it is green, without asking. Release and deploy PRs are the exception: they ship to production, so they wait for me.
+- Read it before you plan, prioritise, or recap the project.
+- Update it in the same turn when I change the vision or priorities, a decision rules out an alternative, or a milestone ships. Create it the first time there is direction worth writing down.
+- Only the thread that owns the project edits it. Subagents put what they find in their report.
+- Terms go in `GLOSSARY.md`, or in `CONTEXT.md` where the repo already keeps them there. Implementation decisions go in code comments and ADRs.
 
 ## Memory
 
-Your memory is OptMem:
-- The tool is `~/.optmem/memo`
-- Your memories are in `~/.optmem/memory`
-- OptMem does not work on Windows. Skip Memory section if on Windows.
+OptMem, `~/.optmem/memo`, is your memory. It outlives every session, compaction, model and vendor change. Without it you do not know who you are, or what was decided and tried. It does not work on Windows.
 
-OptMem outlives every session, compaction, model and vendor change.
-Without it you do not know who you are, or what was decided and tried.
-
-### At startup: activating OptMem (mandatory)
-
-Step 1 of [Session start](#session-start): run `~/.optmem/memo wake` and do
-exactly what it prints, to the end of its output.
-
-### While working: register memories (mandatory)
-
-Call `~/.optmem/memo note "<1 line, max 280 bytes>"` whenever you learn
-something new, or something worth keeping happens. That covers a task
-worth real effort, a fact or insight the user teaches you, anything you
-learn about their life (even indirectly), any event of lasting effect.
-
-Do not register redundant memories.
-
-If `~/.optmem/memo note` asks a compression: do it before your next action.
-
-Never edit or delete anything under `~/.optmem/memory`: the tool manages it.
-
-### When you need an old memory: search, or navigate
-
-`~/.optmem/memo recall <regex>` searches every memory, word for word.
-
-Your memories also form a binary tree: #0-1, #2-3 ... exist as one-line
-summaries, pairs of those as #0-3, and so on -- every `#a-b` line wake
-prints is one node of it. `~/.optmem/memo zoom <a-b>` opens a node into its
-two halves, down to the raw memories.
-
-### If you're a subagent: skip everything above
-
-Parallel sessions on this machine are all you, and may all write memories.
-A subagent is not: it must never run `memo`, because it cannot judge what
-is already known, and its notes would arrive duplicated and incorrectly.
-When you spawn one, write: `You are a subagent. Don't run memo.`
-
-## Before you act
-
-- Read before changing. Read before proposing changes.
-- On failure: diagnose before switching tactics. Read the error, check assumptions, try a focused fix.
-- Defer to user judgment on task scope.
+- **Subagents never run it.** They can't judge what is already known, so their notes arrive duplicated and wrong. Parallel sessions are all you, and may all write.
+- **Note** what is worth keeping, once: `~/.optmem/memo note "<1 line, max 280 bytes>"`. That covers a task worth real effort, a fact or insight I teach you, anything you learn about my life, and any event of lasting effect.
+- **Compress** when it asks for it, before your next action.
+- **Look back** with `~/.optmem/memo recall <regex>`, which searches every memory word for word. `~/.optmem/memo zoom <a-b>` opens a `#a-b` summary line from `wake` into its two halves, down to the raw memories.
+- The tool manages `~/.optmem/memory`. Never edit or delete anything there.
 
 ## The session ends when I end it
 

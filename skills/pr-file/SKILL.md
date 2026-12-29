@@ -109,7 +109,7 @@ Made with <actual model> using <actual harness>.
 
 ### 5. Pick the 0rwx label
 
-Every PR gets one 0rwx label (see `AGENTS.md`, AI disclosure), judged from
+Every PR gets one 0rwx label (see [ai-disclosure](../ai-disclosure/SKILL.md)), judged from
 who wrote the diff and whether the user reads it before it merges:
 
 | Label  | When                                                          |
