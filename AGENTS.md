@@ -48,39 +48,23 @@ The terminal may stay silent or show `Password:` without mentioning Touch ID.
 Keep the same command running and allow 60 seconds for approval before reporting
 authentication as a blocker. Respect an explicit cancellation or authentication failure.
 
-Mia browses only in Helium. Chromium (Blink) and Zen (Gecko) are agent test browsers, so Mia can
-keep working while agents test. When Mia must sign in or approve something herself (OAuth, consent
-screens), give her the link to open in Helium. Never open it for her in Chromium or Zen.
+### Browsers
 
-Run every visual browser UI check in `Chromium.app` through its debug CDP port. Keep the CDP session
-open and set `Emulation.setFocusEmulationEnabled({ enabled: true })` so background animation frames
-keep running. Chromium removes the override when that session closes. Do not use Helium or browser
-extension automation for visual QA. Never use the T3 browser (the `preview_*` tools).
+Mia browses in Helium. Agents test in Chromium (Blink) and Zen (Gecko), so she can keep working.
 
-Use Mia's default Chromium profile, where she is signed in and Bitwarden is set up. Its debug port
-is 9223, because Helium holds 9222. Start it with `open -g -a Chromium --args --remote-debugging-port=9223`.
-Open tabs with `Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or
-`Target.activateTarget`.
+- When Mia must sign in or approve something, give her the link to open in Helium.
+- Do every visual check in Chromium over CDP, never in Helium, through a browser extension, or in the T3 browser (`preview_*`).
+- Use the default profile, where Mia is signed in and Bitwarden works: `open -g -a Chromium --args --remote-debugging-port=9223` (Helium holds 9222).
+- Stay in the background: open tabs with `Target.createTarget({ url, background: true })`, and never call `Page.bringToFront` or `Target.activateTarget`. Keep the CDP session open with `Emulation.setFocusEmulationEnabled({ enabled: true })`, or background animations stop.
+- Afterwards, close your tabs and stop your dev servers. Never delete the default profile or touch a browser that a service manages, such as T3's `chrome-headless-shell`.
 
-Make a separate `--user-data-dir` profile only when parallel sessions would conflict in the default
-one. Start it with `open -g -n -a Chromium --args --user-data-dir=<profile> ...`. A separate profile gets:
+Only when parallel sessions would conflict, start a separate profile with `open -g -n -a Chromium --args --user-data-dir=<profile> --remote-debugging-port=<free port>`. Before its first launch:
 
-- Bitwarden with its state, so Mia never sets it up again or redoes passkeys. Load it with
-  `--load-extension=<newest version folder under ~/Library/Application Support/Chromium/Default/Extensions/nngceckbapebfimnlniiiahkandclblb>`,
-  which keeps its store ID. Before the first launch, copy the `Local Extension Settings` and
-  `Managed Extension Settings` folders named `nngceckbapebfimnlniiiahkandclblb` from the default
-  profile into `<profile>/Default/`.
-- A random colour that no other running profile uses, so Mia can tell windows apart. Before the
-  first launch, write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to
-  `<profile>/Default/Preferences`.
-- A first tab that says who owns the window: a `data:text/html` page in that colour, titled with
-  the issue number, showing the issue title, branch, and worktree path. Pass it as the launch URL.
+- **Bitwarden**: copy `Local Extension Settings/<id>` and `Managed Extension Settings/<id>` from `~/Library/Application Support/Chromium/Default/` to the same paths in `<profile>/Default/`, and add `--load-extension=<newest version folder in Extensions/<id>>`. The id is `nngceckbapebfimnlniiiahkandclblb`.
+- **Colour**: write `{"browser":{"theme":{"user_color":<ARGB as signed 32-bit int>}}}` to `<profile>/Default/Preferences`, in a colour no running profile uses.
+- **Owner tab**: launch with a `data:text/html` page in that colour, titled with the issue number and showing the issue title, branch, and worktree path.
 
-When you are done with Chromium, close the tabs you opened in the default profile and stop any dev
-server you started for it. Kill a separate profile entirely: the browser, its `xvfb-run` wrapper,
-and its `--user-data-dir` folder. Then check for other separate-profile Chromium processes with no
-client on their debug port and clean those up too, whoever started them. Never delete the default
-profile. Leave alone a browser that a service manages, such as T3's `chrome-headless-shell`.
+When done, kill that browser with its `xvfb-run` wrapper and delete its profile folder. Do the same for any other separate profile with no client on its debug port.
 
 ## Code quality
 
