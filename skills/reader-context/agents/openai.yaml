@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reader Context"
+  short_description: "Write from what the reader knows, not what you know"
+  default_prompt: "Use $reader-context: define every term the reader lacks, and brief subagents with what you already found."
