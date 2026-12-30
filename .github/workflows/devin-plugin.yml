@@ -1,7 +1,7 @@
 # Publishes the Devin plugin to the `devin-plugin` branch: this repo with
-# devin/AGENTS.md as its only always-on rule. Devin loads every root
-# AGENTS.md, AGENTS.local.md and CLAUDE.md of a plugin, and those files
-# are for local coding harnesses.
+# devin/AGENTS.md as its only always-on rule. Devin loads the root
+# AGENTS.md and CLAUDE.md of a plugin, and those files are for local
+# coding harnesses.
 name: devin-plugin
 
 on:
@@ -25,7 +25,7 @@ jobs:
           ref: main
       - name: Build and push devin-plugin branch
         run: |
-          git rm -q AGENTS.md AGENTS.local.md CLAUDE.md
+          git rm -q AGENTS.md CLAUDE.md
           git mv devin/AGENTS.md AGENTS.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

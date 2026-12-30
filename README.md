@@ -17,7 +17,7 @@ Pick the skills you want from the list. Works with Claude Code, Cursor, Codex, a
 
 ## Devin
 
-Devin installs this repository from the `devin-plugin` branch, which a workflow rebuilds on every push to `main`. That build carries `devin/AGENTS.md` as its only always-on rule; the root `AGENTS.md`, `AGENTS.local.md` and `CLAUDE.md` stay with local coding harnesses.
+Devin installs this repository from the `devin-plugin` branch, which a workflow rebuilds on every push to `main`. That build carries `devin/AGENTS.md` as its only always-on rule; the root `AGENTS.md` and `CLAUDE.md` stay with local coding harnesses.
 
 ## Restore upstream skills
 
