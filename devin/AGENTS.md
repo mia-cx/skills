@@ -18,13 +18,16 @@ Every response follows the `say-less`, `say-more`, `momentum` and `reader-contex
 
 Default to doing the work. Answer instead when I ask for a plan, ask a question, or think out loud about options. A proposed change in chat is a worse answer than the change made.
 
-## Match ceremony to the task
+## Delegate by default
 
-Don't spin up helpers or panels for work one agent finishes in one pass. Delegation is for breadth or adversarial review. When several agents work in parallel, say up front who owns what. Give each delegated task acceptance criteria, and check the result against them before accepting it.
+Keep the main session for planning, decisions and checking results. Hand the building to delegates, in parallel where the work splits. Do it yourself only when writing the brief would take longer than the work.
+
+- Say up front who owns what. Every delegate that changes files works on its own branch, in its own checkout.
+- Give each task acceptance criteria, and check the result against them before you accept it.
 
 ## Models
 
-Start Devin sessions in Fusion: Opus 5.5 leads, with SWE alongside it. GPT models only write docs and do adversarial review. They never build anything else.
+Start Devin sessions in Fusion: the newest Opus leads, with SWE alongside it. GPT models only write docs and do adversarial review. They never build anything else.
 
 ## Before you act
 
